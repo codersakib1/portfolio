@@ -24,7 +24,7 @@
   --shadow:0 20px 60px -20px rgba(0,0,0,.7);
   color-scheme:dark;
 }
-:root[data-theme=light]{
+:root[data-mode=light]{
   --bg:#eef3f4; --bg2:#e3ebec; --panel:rgba(10,40,60,.045); --line:rgba(10,40,60,.13);
   --ink:#0b1720; --muted:#4d5d69; --cyan:#0e8fa8; --emerald:#078a5c; --glow:rgba(14,143,168,.25);
   --shadow:0 20px 50px -24px rgba(10,40,60,.35);
@@ -95,7 +95,9 @@ h3{font-size:19px}
 .tbody{padding:10px 0 12px}
 .tl{padding:0 14px;min-height:1.8em;line-height:1.8;white-space:nowrap;overflow:hidden}
 .pr{color:var(--emerald)}
-.out{color:var(--cyan);font-weight:600;white-space:normal}
+.out{color:var(--cyan);font-weight:600;white-space:normal;min-height:3.6em;line-height:1.8}
+.motto{white-space:normal;border-top:1px dashed var(--line);margin-top:6px;padding-top:6px;font-size:.88em;color:var(--muted)}
+.motto b{font-weight:600;background:linear-gradient(90deg,var(--cyan),var(--emerald));-webkit-background-clip:text;background-clip:text;color:transparent}
 @media(max-width:600px){.out{min-height:3.6em}}
 .out:not(:empty)::before{content:"→ ";color:var(--muted);font-weight:400}
 .caret{display:inline-block;width:9px;height:1.1em;vertical-align:-3px;background:var(--cyan);margin-left:2px;animation:blink 1s steps(1) infinite}
@@ -123,12 +125,34 @@ h3{font-size:19px}
 
 /* ========== 6. ABOUT ========== */
 .about{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(30px,5vw,64px);align-items:center}
-.collage{position:relative;aspect-ratio:1/1.05}
-.collage figure{position:absolute;margin:0;border-radius:20px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow);cursor:zoom-in}
-.collage img{width:100%;height:100%;object-fit:cover}
-.collage figure:nth-child(1){inset:0 30% 12% 0}
-.collage figure:nth-child(2){inset:36% 0 0 44%;border:4px solid var(--bg)}
-.collage figcaption{position:absolute;left:10px;bottom:10px;font:500 12px "JetBrains Mono",monospace;padding:4px 8px;border-radius:7px;background:rgba(0,0,0,.55);color:#e6edf3}
+/* About: two terminal "photo windows" — click the back one to swap, the front one to open full screen */
+.collage{position:relative;aspect-ratio:1/1.08;perspective:1100px}
+.collage .trace{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.collage .trace path{fill:none;stroke:var(--cyan);stroke-width:2;stroke-dasharray:6 8;opacity:.55;animation:dash 1.6s linear infinite}
+.collage .trace circle{fill:var(--bg);stroke:var(--emerald);stroke-width:2}
+@keyframes dash{to{stroke-dashoffset:-28}}
+.win{position:absolute;margin:0;border-radius:16px;overflow:hidden;border:1px solid rgba(148,190,220,.22);background:#0b1118;cursor:pointer;box-shadow:0 24px 50px -22px rgba(0,0,0,.8);transition:transform .7s cubic-bezier(.2,.8,.2,1),filter .5s,box-shadow .5s}
+.win.w1{left:0;top:0;width:64%;height:82%}
+.win.w2{right:0;bottom:0;width:60%;height:68%}
+.win .bar{display:flex;align-items:center;gap:6px;height:32px;padding:0 12px;background:#0f1822;border-bottom:1px solid rgba(255,255,255,.08);font:500 12px "JetBrains Mono",monospace;color:#93a1ae;white-space:nowrap}
+.win .bar i{flex:none;width:10px;height:10px;border-radius:50%;background:#ff5f57}.win .bar i:nth-child(2){background:#febc2e}.win .bar i:nth-child(3){background:#28c840}
+.win .bar span{margin-left:6px;overflow:hidden;text-overflow:ellipsis}
+.win .bar em{margin-left:auto;font-style:normal;color:#34d399}
+.win .shot{position:relative;height:calc(100% - 32px);overflow:hidden}
+.win img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.win figcaption{position:absolute;left:0;right:0;bottom:0;padding:34px 14px 12px;background:linear-gradient(transparent,rgba(3,6,10,.85));color:#e6edf3;font:600 15px "Space Grotesk",sans-serif}
+.win figcaption small{display:block;font:500 11.5px "JetBrains Mono",monospace;color:#8fb7c4;margin-top:2px}
+.win .shot::after{content:"";position:absolute;left:0;right:0;top:-30%;height:30%;background:linear-gradient(transparent,rgba(34,211,238,.35),transparent);opacity:0}
+.win.front{z-index:3;transform:rotate(2.5deg);box-shadow:0 30px 60px -24px rgba(0,0,0,.85),0 0 0 1px var(--glow),0 0 50px -14px var(--glow)}
+.win.front .bar em::before{content:"● "}
+.win.back{z-index:1;transform:rotate(-5deg) scale(.95);filter:brightness(.7) saturate(.8)}
+.win.back:hover{transform:rotate(-3deg) scale(.97) translateY(-6px);filter:brightness(.9)}
+.win.front:hover img{transform:scale(1.04)}
+.win.swap .shot::after{animation:scanDown .9s ease-out}
+@keyframes scanDown{0%{top:-30%;opacity:1}100%{top:100%;opacity:0}}
+.loc{position:absolute;z-index:4;right:0;top:8%;font:600 12px "JetBrains Mono",monospace;padding:7px 11px;border-radius:10px;border:1px solid var(--line);background:color-mix(in srgb,var(--bg) 80%,transparent);backdrop-filter:blur(8px);color:var(--ink);box-shadow:var(--shadow);animation:float 6s ease-in-out infinite;line-height:1.5}
+.loc b{color:var(--emerald)}.loc small{display:block;font-size:11px;color:var(--muted);font-weight:500}
+.swap-hint{position:absolute;z-index:4;left:2%;bottom:3%;font:500 11.5px "JetBrains Mono",monospace;color:var(--muted)}
 .about p{color:var(--muted);font-size:17px;max-width:62ch}
 .about p strong{color:var(--ink);font-weight:600}
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:28px}
@@ -229,6 +253,124 @@ h3{font-size:19px}
 .step h3{margin:6px 0 4px;font-size:21px}
 .step p{margin:0;color:var(--muted)}
 .step .now-badge{float:right;font:600 12px "JetBrains Mono",monospace;color:var(--emerald)}
+
+/* ========== 10b. KNOWLEDGE VAULT (notes) ========== */
+.vault-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:22px}
+.vsearch{position:relative;flex:1 1 260px;max-width:420px}
+.vsearch svg{position:absolute;left:14px;top:50%;translate:0 -50%;width:18px;height:18px;color:var(--muted);pointer-events:none}
+.vsearch input{padding-left:42px;min-height:46px;font-family:"JetBrains Mono",monospace;font-size:15px}
+.vchips{display:flex;flex-wrap:wrap;gap:8px}
+.vchips button{min-height:42px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:var(--panel);color:var(--muted);font:600 13.5px Inter,sans-serif;cursor:pointer}
+.vchips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.roadmap{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:12px;margin-bottom:26px;counter-reset:ph}
+.ph{position:relative;display:flex;flex-direction:column;gap:6px;padding:16px 16px 14px;text-align:left;font:inherit;color:var(--ink);cursor:pointer;border-radius:16px;border:1px solid var(--line);background:var(--panel);overflow:hidden;transition:border-color .25s,transform .25s,box-shadow .25s;min-height:132px}
+.ph:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--cyan) 50%,var(--line))}
+.ph .no{display:flex;justify-content:space-between;align-items:center;font:600 12px "JetBrains Mono",monospace;color:var(--cyan)}
+.ph .no i{width:9px;height:9px;border-radius:50%;background:var(--line)}
+.ph.has .no i{background:var(--emerald);box-shadow:0 0 8px var(--emerald)}
+.ph b{font:700 16.5px/1.25 "Space Grotesk",sans-serif}
+.ph small{font-size:12.5px;color:var(--muted);line-height:1.4}
+.ph .cnt{margin-top:auto;font:500 12px "JetBrains Mono",monospace;color:var(--muted)}
+.ph.has .cnt{color:var(--emerald)}
+.ph::after{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,var(--cyan),var(--emerald));transform:scaleX(var(--fill,0));transform-origin:left;transition:transform .4s}
+.ph[aria-pressed=true]{border-color:var(--emerald);box-shadow:0 0 0 3px color-mix(in srgb,var(--emerald) 20%,transparent),0 14px 30px -18px var(--emerald)}
+.ph[aria-pressed=true]::after{--fill:1}
+.ph.eee .no{color:#fbbf24}.ph.eee::after{background:linear-gradient(90deg,#fbbf24,#f97316)}
+.ph.eee[aria-pressed=true]{border-color:#fbbf24;box-shadow:0 0 0 3px rgba(251,191,36,.2)}
+/* Vault tracks (Cyber Security / EEE) and the phase level-map */
+.tracks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.trk{position:relative;overflow:hidden;display:grid;gap:10px;text-align:left;padding:26px 26px 22px;border-radius:22px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:inherit;cursor:pointer;transition:transform .3s,border-color .3s,box-shadow .3s,opacity .3s;--acc:var(--cyan)}
+.trk.eee{--acc:#fbbf24}
+.trk::before{content:"";position:absolute;inset:0;background:radial-gradient(70% 90% at 100% 0%,color-mix(in srgb,var(--acc) 16%,transparent),transparent 70%);pointer-events:none}
+.trk::after{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--acc);transform:scaleY(0);transform-origin:top;transition:transform .5s}
+.trk:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--acc) 50%,var(--line))}
+.trk[aria-pressed=true]{border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 22%,transparent),0 20px 50px -24px var(--acc)}
+.trk[aria-pressed=true]::after{transform:none}
+.tracks.chosen .trk[aria-pressed=false]{opacity:.55}
+.trk .top{display:flex;justify-content:space-between;align-items:center;font:600 12px "JetBrains Mono",monospace;color:var(--acc)}
+.trk .lock{font:600 12px "JetBrains Mono",monospace;color:var(--muted)}
+.trk[aria-pressed=true] .lock{color:var(--emerald)}
+.trk .big{display:flex;align-items:center;gap:14px}
+.trk .big span{flex:none;width:56px;height:56px;border-radius:16px;display:grid;place-items:center;background:color-mix(in srgb,var(--acc) 15%,transparent);color:var(--acc)}
+.trk .big svg{width:30px;height:30px}
+.trk b{font:700 clamp(22px,2.6vw,30px)/1.1 "Space Grotesk",sans-serif}
+.trk p{margin:0;color:var(--muted);font-size:14.5px;position:relative}
+.trk .stats{display:flex;flex-wrap:wrap;gap:8px;position:relative}
+.trk .stats em{font:600 12px "JetBrains Mono",monospace;font-style:normal;padding:4px 9px;border-radius:7px;border:1px solid color-mix(in srgb,var(--acc) 40%,transparent);color:var(--acc)}
+.vhint{font:500 13px "JetBrains Mono",monospace;color:var(--muted);margin:16px 0 0;animation:blink 2.4s infinite}
+.trackpane{margin-top:26px;animation:unlock .6s cubic-bezier(.2,.8,.2,1)}
+@keyframes unlock{from{clip-path:inset(0 0 100% 0);opacity:0}to{clip-path:inset(0);opacity:1}}
+.lvlmap{position:relative;margin-bottom:26px;padding:22px 10px 6px;border-radius:22px;border:1px dashed var(--line);background:color-mix(in srgb,var(--bg) 40%,transparent)}
+.lvlmap[hidden]{display:none}
+.lvlpath{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.lvlpath .b{fill:none;stroke:var(--line);stroke-width:3;stroke-linejoin:round}
+.lvlpath .l{fill:none;stroke:var(--emerald);stroke-width:3;stroke-linejoin:round;filter:drop-shadow(0 0 5px var(--emerald))}
+.lvlpath .p{fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-dasharray:10 600;animation:lvlp 3.2s linear infinite;filter:drop-shadow(0 0 6px var(--cyan))}
+@keyframes lvlp{to{stroke-dashoffset:-610}}
+.stations{position:relative;display:grid;grid-template-columns:repeat(var(--cols,5),minmax(0,1fr));gap:26px 10px}
+.stn{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;padding:4px;background:none;border:0;color:var(--ink);font:inherit;cursor:pointer}
+.stn .ring{position:relative;width:66px;height:66px;border-radius:50%;display:grid;place-items:center;font:700 19px "JetBrains Mono",monospace;background:var(--bg);border:2px dashed var(--line);color:var(--muted);transition:transform .3s,background .3s,border-color .3s,box-shadow .3s}
+.stn.has .ring{border:2px solid var(--emerald);color:var(--emerald);box-shadow:0 0 18px -4px var(--emerald)}
+.stn:hover .ring{transform:scale(1.08)}
+.stn[aria-pressed=true] .ring{background:var(--cyan);border-color:var(--cyan);color:#04131a;box-shadow:0 0 0 6px color-mix(in srgb,var(--cyan) 22%,transparent),0 0 30px var(--cyan);transform:scale(1.1)}
+.stn .ring small{position:absolute;bottom:-4px;right:-4px;font:600 10px "JetBrains Mono",monospace;padding:1px 5px;border-radius:6px;background:var(--emerald);color:#04131a}
+.stn b{font:600 14px/1.25 "Space Grotesk",sans-serif;max-width:16ch}
+.stn i{font:500 11.5px "JetBrains Mono",monospace;font-style:normal;color:var(--muted)}
+.stn.has i{color:var(--emerald)}
+@media(max-width:700px){.tracks{grid-template-columns:1fr}.stn .ring{width:56px;height:56px;font-size:16px}.stn b{font-size:13px}}
+.phase-head{margin:0 0 16px}
+.phase-head h3{font-size:clamp(20px,2.4vw,26px);margin:2px 0 6px}
+.phase-head p{margin:0;color:var(--muted);font-size:15px;max-width:75ch}
+.phase-head .k{font:600 12.5px "JetBrains Mono",monospace;color:var(--cyan)}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:14px}
+.vnote{display:flex;flex-direction:column;gap:10px;padding:20px;text-align:left;font:inherit;color:inherit;cursor:pointer;min-height:220px}
+.vnote .fn{display:flex;justify-content:space-between;gap:8px;font:500 12.5px "JetBrains Mono",monospace;color:var(--muted)}
+.vnote .fn span:first-child{color:var(--cyan);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vnote h3{font-size:19px;min-height:2.2em}
+.vnote p{margin:0;color:var(--muted);font-size:14.5px;flex:1}
+.vnote .meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.vnote .kind{font:600 11.5px "JetBrains Mono",monospace;padding:3px 8px;border-radius:6px;white-space:nowrap}
+.kind.mine{color:var(--emerald);border:1px solid color-mix(in srgb,var(--emerald) 45%,transparent)}
+.kind.reading{color:#a78bfa;border:1px solid color-mix(in srgb,#a78bfa 45%,transparent)}
+.vnote .open{font:600 13.5px Inter,sans-serif;color:var(--ink);border-top:1px dashed var(--line);padding-top:10px}
+.vnote:hover .open{color:var(--cyan)}
+.vnote .cover{position:relative;display:block;margin:-20px -20px 4px;height:150px;overflow:hidden;border-bottom:1px solid var(--line);background:#fff}
+.vnote .cover img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .5s}
+.vnote:hover .cover img{transform:scale(1.04)}
+.vnote .cover em{position:absolute;right:10px;bottom:10px;font:600 11.5px "JetBrains Mono",monospace;font-style:normal;color:#e6edf3;background:rgba(5,10,15,.75);padding:3px 8px;border-radius:6px}
+.kind.hand{color:#fbbf24;border:1px solid rgba(251,191,36,.45)}
+.pages{display:grid;gap:18px;margin-top:10px}
+.pgf{margin:0;cursor:zoom-in}
+.pgf img{width:100%;height:auto;display:block;background:#fff;border-radius:10px;border:1px solid var(--line);box-shadow:var(--shadow)}
+.pgf figcaption{text-align:center;font:500 12px "JetBrains Mono",monospace;color:var(--muted);margin-top:6px}
+.vempty{grid-column:1/-1;padding:40px 20px;text-align:center;color:var(--muted);font-family:"JetBrains Mono",monospace;border:1px dashed var(--line);border-radius:18px}
+.vcount{font:500 13px "JetBrains Mono",monospace;color:var(--muted);margin:0 0 14px}
+/* reader */
+.reader{position:fixed;inset:0;z-index:110;display:none;background:rgba(3,6,10,.72);backdrop-filter:blur(6px)}
+.reader.open{display:block}
+.rpanel{position:absolute;top:0;right:0;bottom:0;width:min(780px,100%);background:var(--bg);border-left:1px solid var(--line);display:flex;flex-direction:column;animation:slideIn .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes slideIn{from{transform:translateX(40px);opacity:0}}
+.rbar{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line);font:500 13px "JetBrains Mono",monospace;color:var(--muted)}
+.rbar .path{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rbar .path b{color:var(--cyan);font-weight:600}
+.rprog{height:2px;background:var(--line)}.rprog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--emerald))}
+.rbody{flex:1;overflow-y:auto;padding:clamp(22px,4vw,44px) clamp(20px,5vw,56px) 60px}
+.rbody h1{font-size:clamp(28px,4vw,38px);margin:8px 0 12px}
+.rmeta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font:500 13px "JetBrains Mono",monospace;color:var(--muted);margin-bottom:26px}
+.md{font-size:16.5px;line-height:1.75;max-width:68ch}
+.md h2{font-size:23px;margin:34px 0 10px}.md h3{font-size:19px;margin:26px 0 8px}
+.md p{margin:0 0 14px}.md ul,.md ol{margin:0 0 16px;padding-left:22px}.md li{margin:4px 0}
+.md a{color:var(--cyan)}.md strong{color:var(--ink)}
+.md code{font:500 .88em "JetBrains Mono",monospace;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:1px 6px}
+.md pre{position:relative;background:#05080c;color:#d7e3ea;border:1px solid var(--line);border-radius:12px;padding:16px;overflow-x:auto;margin:0 0 18px}
+.md pre code{background:none;border:0;padding:0;font-size:14px;line-height:1.55;color:inherit;display:block;padding-right:60px}
+.md pre .cp{position:absolute;top:8px;right:8px;font:600 12px Inter,sans-serif;padding:6px 10px;border-radius:8px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:#e6edf3;cursor:pointer}
+.md blockquote{margin:0 0 16px;padding:10px 16px;border-left:3px solid var(--emerald);background:var(--panel);border-radius:0 10px 10px 0;color:var(--muted)}
+.md table{border-collapse:collapse;margin:0 0 18px;font-size:14.5px;display:block;overflow-x:auto}
+.md th,.md td{border:1px solid var(--line);padding:7px 11px;text-align:left}.md th{background:var(--panel)}
+.md img{border-radius:12px;border:1px solid var(--line);margin:8px 0 16px}
+.rnav{display:flex;justify-content:space-between;gap:10px;margin-top:40px;padding-top:20px;border-top:1px solid var(--line)}
+.rnav button{max-width:48%;text-align:left}.rnav button:last-child{text-align:right;margin-left:auto}
+.starter{font-size:13px;color:var(--muted);margin-top:16px}
 
 /* ========== 11. OFF-DUTY STRIP ========== */
 /* Offline-mode reel: scan-line reveal slideshow */
@@ -335,8 +477,68 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 .intro .socials{gap:8px;margin-top:24px}.intro .soc{padding:0 12px}
 .intro .badges{margin:18px 0 24px}
 
+
+/* ========== 15. UNIQUE BACKGROUNDS ==========
+   A slow aurora glow sits behind the whole page; every section adds its own faint
+   pattern drawn in the theme colour (PCB traces, hex grid, map contours, hex dump…). */
+.aurora{position:fixed;inset:-25%;z-index:-1;pointer-events:none;background:
+  radial-gradient(38% 32% at 18% 22%,color-mix(in srgb,var(--cyan) 14%,transparent),transparent 70%),
+  radial-gradient(34% 30% at 82% 30%,color-mix(in srgb,#8b5cf6 12%,transparent),transparent 70%),
+  radial-gradient(40% 34% at 60% 85%,color-mix(in srgb,var(--emerald) 11%,transparent),transparent 70%);
+  animation:aurora 38s ease-in-out infinite alternate}
+@keyframes aurora{50%{transform:translate(4%,-3%) rotate(6deg) scale(1.06)}100%{transform:translate(-4%,3%) rotate(-5deg)}}
+body{background:var(--bg)}
+.band{isolation:isolate}
+.band>.wrap{position:relative;z-index:1}
+.band::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:var(--pat-c,var(--cyan));opacity:var(--pat-o,.07);
+  -webkit-mask:var(--pat) 0 0/var(--pat-s,auto) repeat,linear-gradient(transparent,#000 14%,#000 86%,transparent);-webkit-mask-composite:source-in;
+  mask:var(--pat) 0 0/var(--pat-s,auto) repeat,linear-gradient(transparent,#000 14%,#000 86%,transparent);mask-composite:intersect}
+.band::after{content:"";position:absolute;left:8%;right:8%;top:0;height:1px;z-index:0;background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--cyan) 55%,transparent),transparent)}
+#about{--pat:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22240%22 height=%22240%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.1%22%3E%3Cpath d=%22M0 40c40-20 80 20 120 0s80-20 120 0M0 80c40-25 80 25 120 0s80-25 120 0M0 120c40-15 80 15 120 0s80-15 120 0M0 160c40-25 80 25 120 0s80-25 120 0M0 200c40-20 80 20 120 0s80-20 120 0%22/%3E%3Cellipse cx=%22170%22 cy=%22100%22 rx=%2226%22 ry=%2214%22/%3E%3Cellipse cx=%22170%22 cy=%22100%22 rx=%2212%22 ry=%226%22/%3E%3C/svg%3E");--pat-o:.06;background:radial-gradient(60% 70% at 20% 50%,color-mix(in srgb,var(--cyan) 6%,transparent),transparent)}
+#skills{--pat:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22160%22 height=%22160%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.6%22%3E%3Cpath d=%22M0 40h50l20 20h40l20-20h30M20 0v30l20 20v40M100 160v-40l-20-20H40M160 110h-40l-15 15v35M60 160v-20M130 0v20l-15 15h-25%22/%3E%3Cg fill=%22%23000%22 stroke=%22none%22%3E%3Ccircle cx=%2250%22 cy=%2240%22 r=%223.5%22/%3E%3Ccircle cx=%22130%22 cy=%2240%22 r=%223.5%22/%3E%3Ccircle cx=%2240%22 cy=%2290%22 r=%223.5%22/%3E%3Ccircle cx=%2240%22 cy=%22100%22 r=%223.5%22/%3E%3Ccircle cx=%22120%22 cy=%22110%22 r=%223.5%22/%3E%3Ccircle cx=%2260%22 cy=%22140%22 r=%223.5%22/%3E%3Ccircle cx=%2290%22 cy=%2235%22 r=%223.5%22/%3E%3C/g%3E%3C/svg%3E");--pat-o:.06;--pat-c:var(--emerald);background:linear-gradient(180deg,color-mix(in srgb,var(--bg2) 85%,transparent),color-mix(in srgb,#06261d 35%,var(--bg2)))}
+#projects{--pat:repeating-linear-gradient(135deg,#000 0 1px,transparent 1px 22px);--pat-o:.06;background:radial-gradient(70% 60% at 85% 20%,color-mix(in srgb,#8b5cf6 9%,transparent),transparent)}
+#certificates{--pat:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2256%22 height=%2297%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.2%22%3E%3Cpath d=%22M28 0l28 16v32L28 64 0 48V16zM28 64v33M0 97V81M56 97V81%22/%3E%3C/svg%3E");--pat-o:.05;--pat-c:#fbbf24;background:linear-gradient(180deg,color-mix(in srgb,var(--bg2) 85%,transparent),color-mix(in srgb,#2a1f05 16%,var(--bg2)))}
+#education{--pat:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22120%22 height=%22120%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%221%22%3E%3Cpath d=%22M60 0v120M0 60h20M100 60h20%22/%3E%3Ccircle cx=%2260%22 cy=%2260%22 r=%225%22/%3E%3C/svg%3E");--pat-o:.05;background:radial-gradient(50% 80% at 50% 50%,color-mix(in srgb,var(--emerald) 6%,transparent),transparent)}
+#vault{--pat-o:.035;--pat:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22220%22 height=%22132%22 font-family=%22monospace%22 font-size=%2213%22 fill=%22%23000%22%3E%3Ctext x=%224%22 y=%2218%22%3E0110 1001 0111 0011%3C/text%3E%3Ctext x=%2230%22 y=%2244%22%3E1f 8b 08 00 3c 7e%3C/text%3E%3Ctext x=%2210%22 y=%2270%22%3E1011 0010 1100 0101%3C/text%3E%3Ctext x=%2244%22 y=%2296%22%3Eff d8 ff e0 00 10%3C/text%3E%3Ctext x=%220%22 y=%22122%22%3E0100 1110 0001 1011%3C/text%3E%3C/svg%3E");background:linear-gradient(180deg,color-mix(in srgb,var(--bg2) 85%,transparent),color-mix(in srgb,#071a2b 45%,var(--bg2)))}
+#offline{--pat:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22300%22 height=%22300%22 fill=%22%23000%22%3E%3Ccircle cx=%2220%22 cy=%2230%22 r=%221.2%22/%3E%3Ccircle cx=%22140%22 cy=%2260%22 r=%220.9%22/%3E%3Ccircle cx=%22260%22 cy=%2220%22 r=%221.4%22/%3E%3Ccircle cx=%2280%22 cy=%22140%22 r=%221%22/%3E%3Ccircle cx=%22210%22 cy=%22120%22 r=%221.2%22/%3E%3Ccircle cx=%2240%22 cy=%22250%22 r=%221.4%22/%3E%3Ccircle cx=%22170%22 cy=%22210%22 r=%220.9%22/%3E%3Ccircle cx=%22280%22 cy=%22270%22 r=%221.1%22/%3E%3Ccircle cx=%22110%22 cy=%22290%22 r=%220.8%22/%3E%3Ccircle cx=%22240%22 cy=%22180%22 r=%220.7%22/%3E%3Ccircle cx=%2210%22 cy=%22180%22 r=%220.8%22/%3E%3Ccircle cx=%22190%22 cy=%2240%22 r=%220.7%22/%3E%3C/svg%3E");--pat-o:.5;--pat-c:#cfe8ff;background:linear-gradient(180deg,transparent,color-mix(in srgb,#0a1030 40%,var(--bg)))}
+#contact{--pat:repeating-radial-gradient(circle at 80% 50%,#000 0 1px,transparent 1px 34px);--pat-o:.06;background:linear-gradient(180deg,color-mix(in srgb,var(--bg2) 85%,transparent),color-mix(in srgb,#04211f 40%,var(--bg2)))}
+:root[data-mode=light] #offline{--pat-c:#0e8fa8;--pat-o:.25;background:none}
+:root[data-mode=light] .aurora{opacity:.7}
+@media(prefers-reduced-motion:reduce){.aurora{animation:none}}
+
+
+/* ========== 16. LIVE BACKGROUNDS: scroll circuit, matrix rain, sonar ========== */
+.spine{position:absolute;left:0;top:0;width:100%;z-index:5;pointer-events:none;overflow:hidden}
+.spine svg{position:absolute;left:0;top:0;overflow:visible}
+.spine .base{fill:none;stroke:color-mix(in srgb,var(--cyan) 22%,transparent);stroke-width:2;stroke-linejoin:round}
+.spine .lit{fill:none;stroke:url(#spineGrad);stroke-width:2.5;stroke-linejoin:round;filter:drop-shadow(0 0 4px var(--cyan))}
+.spine .nd{fill:var(--bg);stroke:color-mix(in srgb,var(--cyan) 35%,transparent);stroke-width:2;transition:fill .4s,stroke .4s}
+.spine .nd.on{fill:var(--emerald);stroke:var(--emerald);filter:drop-shadow(0 0 6px var(--emerald))}
+.spine .lbl{font:600 11px "JetBrains Mono",monospace;fill:var(--muted);opacity:0;transition:opacity .4s,fill .4s}
+.spine .lbl.on{opacity:1;fill:var(--emerald)}
+.spine .head{fill:#fff;filter:drop-shadow(0 0 6px var(--cyan)) drop-shadow(0 0 12px var(--cyan))}
+.fx{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+#vault .fx{-webkit-mask:linear-gradient(transparent,#000 10%,#000 90%,transparent);mask:linear-gradient(transparent,#000 10%,#000 90%,transparent)}
+@media(prefers-reduced-motion:reduce){.fx{display:none}}
+
+/* "Pirate of the Volts" alias under the name: jolly-roger with a lightning eye, flickering volt text, live sine-wave underline */
+.alias{position:relative;display:inline-flex;align-items:center;gap:10px;margin:-6px 0 18px;padding:6px 14px 10px 8px;border-radius:12px;border:1px solid color-mix(in srgb,#fbbf24 35%,var(--line));background:linear-gradient(90deg,color-mix(in srgb,#fbbf24 10%,transparent),transparent 80%)}
+.alias .jolly{width:30px;height:30px;color:var(--ink);flex:none;filter:drop-shadow(0 0 6px rgba(251,191,36,.45));animation:sway 4s ease-in-out infinite;transform-origin:50% 80%}
+@keyframes sway{50%{transform:rotate(-8deg)}}
+.al-txt{font:500 clamp(13px,1.5vw,15.5px) "JetBrains Mono",monospace;color:var(--muted);white-space:nowrap}
+.al-txt i{font-style:italic;opacity:.8}
+.al-txt b{font-weight:700;color:var(--ink)}
+.al-txt .volt{background:linear-gradient(90deg,#fbbf24,#f97316,#fbbf24);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:voltShift 3s linear infinite,flicker 5s steps(1) infinite;text-shadow:none}
+.al-txt em{font-style:normal;display:inline-block;animation:zap 2.4s ease-in-out infinite}
+@keyframes voltShift{to{background-position:-200% 0}}
+@keyframes flicker{0%,90%,100%{opacity:1}91%{opacity:.25}92%{opacity:1}94%{opacity:.4}95%{opacity:1}}
+@keyframes zap{0%,100%{transform:scale(1) rotate(0)}10%{transform:scale(1.35) rotate(-12deg)}20%{transform:scale(1) rotate(0)}}
+.al-wave{position:absolute;left:46px;right:14px;bottom:3px;height:6px;width:calc(100% - 60px);overflow:visible}
+.al-wave path{fill:none;stroke:#fbbf24;stroke-width:1.4;stroke-dasharray:6 4;opacity:.75;animation:dash 1.2s linear infinite;vector-effect:non-scaling-stroke}
+.intro h1{margin-bottom:14px}
+
 /* ========== 13. LIGHTBOX ========== */
-.lb{position:fixed;inset:0;z-index:100;display:none;place-items:center;background:rgba(3,6,10,.92);backdrop-filter:blur(6px);padding:60px 16px}
+.lb{position:fixed;inset:0;z-index:120;display:none;place-items:center;background:rgba(3,6,10,.92);backdrop-filter:blur(6px);padding:60px 16px}
 .lb.open{display:grid}
 .lb img{max-width:min(1100px,100%);max-height:78vh;border-radius:12px;box-shadow:0 30px 80px rgba(0,0,0,.6);animation:zoom .3s}
 @keyframes zoom{from{transform:scale(.94);opacity:0}}
@@ -355,7 +557,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 </style>
 </head>
 <body>
-<script>document.documentElement.classList.add('js');try{const t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>/* Dark is the default look. Only the page's own sun/moon button switches to light (the host app's theme is ignored). */document.documentElement.classList.add('js');try{if(localStorage.getItem('mode')==='light')document.documentElement.dataset.mode='light'}catch(e){}</script>
+<div class="aurora" aria-hidden="true"></div>
 <div class="cur" id="cur"></div>
 <div class="boot" id="boot" aria-hidden="true"><div><pre id="bootTxt"></pre><span class="bar"><i id="bootBar"></i></span></div><span class="skip">click or press any key to skip</span></div>
 <script>setTimeout(function(){var b=document.getElementById("boot");if(b)b.remove()},4000)</script>
@@ -370,6 +573,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
       <li><a href="#projects">Projects</a></li>
       <li><a href="#certificates">Certificates</a></li>
       <li><a href="#education">Education</a></li>
+      <li><a href="#vault">Vault</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
     <button class="icon-btn" id="themeBtn" aria-label="Toggle dark / light theme"></button>
@@ -386,12 +590,18 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
       <span class="hud-c tl"></span><span class="hud-c tr"></span><span class="hud-c bl"></span><span class="hud-c br"></span>
       <div class="intro-bar"><span class="status"><i></i>Building cybersecurity skills</span><span class="clock mono" id="clock" aria-label="Local time in Dhaka"></span></div>
       <h1>Md Sheybul<span><span class="glitch" data-t="Alif Sakib">Alif Sakib</span></span></h1>
-      <p class="sr">EEE undergraduate, cybersecurity practitioner, ethical hacker in training, Python and C programmer, Linux enthusiast and web builder.</p>
+      <div class="alias" aria-label="alias: Pirate of the Volts">
+        <svg class="jolly" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4c-6 0-10 4-10 9 0 3 1.6 5.2 3.6 6.4V23h3v-2h2v2h3v-2h2v2h3v-3.6c2-1.2 3.4-3.4 3.4-6.4 0-5-4-9-10-9z" fill="currentColor"/><circle cx="11.8" cy="13" r="2.6" fill="var(--bg)"/><path d="M19.4 10.4l-2.2 3.4h2l-1.4 3 3.2-4h-2l1.2-2.4z" fill="#fbbf24"/><path d="M4 27l24-4M4 23l24 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <span class="al-txt"><i>a.k.a.</i> <b>Pirate</b> of the <b class="volt">Volts</b> <em>⚡</em></span>
+        <svg class="al-wave" viewBox="0 0 220 10" preserveAspectRatio="none" aria-hidden="true"><path d="M0 5 Q 6.875 0 13.75 5 T 27.5 5 T 41.25 5 T 55 5 T 68.75 5 T 82.5 5 T 96.25 5 T 110 5 T 123.75 5 T 137.5 5 T 151.25 5 T 165 5 T 178.75 5 T 192.5 5 T 206.25 5 T 220 5"/></svg>
+      </div>
+      <p class="sr">EEE student and cybersecurity enthusiast: ethical hacking, network security and Linux. Aspiring cybersecurity specialist and future security engineer, passionate about securing the digital world. Learn, hack, defend, innovate.</p>
       <div class="term" aria-hidden="true">
         <div class="tbar"><i></i><i></i><i></i><span>sakib@eee: ~</span></div>
         <div class="tbody">
           <div class="tl"><span class="pr">sakib@eee:~$</span> <span id="tcmd"></span><span class="caret"></span></div>
           <div class="tl out" id="tout"></div>
+          <div class="tl motto"><span># motto:</span> <b>Learn</b> • <b>Hack</b> • <b>Defend</b> • <b>Innovate</b></div>
         </div>
       </div>
       <div class="badges"><span class="tag">EEE</span><span class="tag">Cybersecurity</span><span class="tag">Programmer</span><span class="tag">Linux</span></div>
@@ -422,10 +632,19 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 <!-- ================= ABOUT ================= -->
 <section class="band" id="about">
   <div class="wrap about">
-    <div class="collage reveal">
+    <div class="collage reveal" id="collage">
       <!-- PHOTO MAP: campus = sakib3.jpg, books = sakib5.jpg -->
-      <figure data-lb="campus" data-cap="On campus"><img src="images/campus.webp" alt="Sakib standing at a university gate with a backpack" loading="lazy"><figcaption>~/campus</figcaption></figure>
-      <figure data-lb="books" data-cap="At the book fair"><img src="images/books.webp" alt="Sakib holding a book at a book fair" loading="lazy"><figcaption>~/reading</figcaption></figure>
+      <svg class="trace" viewBox="0 0 100 108" preserveAspectRatio="none" aria-hidden="true"><path d="M58 30 H80 V70" vector-effect="non-scaling-stroke"/><circle cx="80" cy="70" r="1.6" vector-effect="non-scaling-stroke"/></svg>
+      <figure class="win w1 back" data-lb="campus" data-cap="On campus — Sonargaon University" tabindex="0" role="button" aria-label="Campus photo">
+        <div class="bar"><i></i><i></i><i></i><span>~/campus.jpg</span><em>eee</em></div>
+        <div class="shot"><img src="images/campus.webp" alt="Sakib standing at a university gate with a backpack" loading="lazy"><figcaption>On campus<small>B.Sc. EEE · Dhaka</small></figcaption></div>
+      </figure>
+      <figure class="win w2 front" data-lb="books" data-cap="At the book fair" tabindex="0" role="button" aria-label="Book fair photo">
+        <div class="bar"><i></i><i></i><i></i><span>~/reading.jpg</span><em>live</em></div>
+        <div class="shot"><img src="images/books.webp" alt="Sakib holding a book at a book fair" loading="lazy"><figcaption>Ekushe Boi Mela<small>always reading · Dhaka</small></figcaption></div>
+      </figure>
+      <span class="loc">loc: <b>Dhaka, BD</b><small>23.8°N · 90.4°E</small></span>
+      <span class="swap-hint">click to swap ⇄</span>
     </div>
     <div class="reveal">
       <span class="kicker">about_me</span>
@@ -436,14 +655,14 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
       <div class="stats">
         <div class="card"><b>EEE</b><span>B.Sc. in progress</span></div>
         <div class="card"><b>Security</b><span>Active focus area</span></div>
-        <div class="card"><b>6</b><span>Certifications earned</span></div>
+        <div class="card"><b>7</b><span>Certifications earned</span></div>
       </div>
     </div>
   </div>
 </section>
 
 <!-- ================= SKILLS ================= -->
-<section class="band" id="skills" style="background:var(--bg2)">
+<section class="band" id="skills">
   <div class="wrap">
     <div class="sec-head reveal">
       <div><span class="kicker">skills --list</span><h2>Skills &amp; tech stack</h2></div>
@@ -474,7 +693,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 </section>
 
 <!-- ================= CERTIFICATES ================= -->
-<section class="band" id="certificates" style="background:var(--bg2)">
+<section class="band" id="certificates">
   <div class="wrap">
     <div class="sec-head reveal">
       <div><span class="kicker">cat certs/*</span><h2>Certifications &amp; achievements</h2></div>
@@ -499,6 +718,89 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
   </div>
 </section>
 
+<!-- ================= KNOWLEDGE VAULT: notes visitors can read =================
+     HOW TO ADD A NOTE: copy one <script type="text/markdown"> block below, change the
+     data-* fields, and write the note in Markdown between the tags.
+       data-id    short unique name (used in the link, e.g. #note-nmap-basics)
+       data-cat   p1 … p10 (the learning phases) or eee
+       data-kind  mine (notes I wrote) | reading (notes from a book / course)
+       data-img   optional picture of a handwritten page: images/my-page.webp
+       data-pages / data-dir   for scanned notes: page images notes/<id>/p001.webp, p002.webp …
+     ================================================================================ -->
+<section class="band" id="vault">
+  <canvas class="fx" id="rain" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><span class="kicker">cat ~/vault/*.md</span><h2>Knowledge Vault</h2></div>
+      <p>Two tracks, one notebook in public. Open Cyber Security to follow my ten-phase roadmap, or EEE for my engineering notes.</p>
+    </div>
+    <div class="tracks reveal" id="tracks" role="group" aria-label="Choose a track"></div>
+    <p class="vhint" id="vhint">▸ select a track to unlock it</p>
+    <div class="trackpane" id="trackPane" hidden>
+    <div class="lvlmap" id="lvlmap" role="group" aria-label="Cyber security phases"><svg class="lvlpath" id="lvlpath" aria-hidden="true"></svg><div class="stations" id="stations"></div></div>
+    <div class="phase-head" id="phaseHead" aria-live="polite"></div>
+    <div class="vault-tools">
+      <label class="vsearch"><span class="sr">Search notes</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="vq" type="search" placeholder="grep notes…" autocomplete="off"></label>
+      <button type="button" class="btn" id="vAll">All cyber notes</button>
+    </div>
+    <p class="vcount" id="vcount" aria-live="polite"></p>
+    <div class="vgrid" id="vgrid"></div>
+    </div>
+  </div>
+
+<script type="text/markdown" data-id="electronics-semiconductor" data-title="Introduction to Electronics & Semiconductors" data-cat="eee" data-kind="reading" data-date="2026-12-02" data-tags="semiconductor,diode,electronics" data-pages="30" data-dir="notes/electronics-semiconductor" data-ratio="1000/1416" data-summary="Illustrated notes on electronics basics and semiconductors: intrinsic and extrinsic semiconductors, PN-junction diode and its V-I curve, energy bands, carrier concentration, mobility, conductivity, diffusion and bandgap.">
+Illustrated notes on electronics basics and semiconductors: intrinsic and extrinsic semiconductors, PN-junction diode and its V-I curve, energy bands, carrier concentration, mobility, conductivity, diffusion and bandgap.
+
+Scroll down to read all 30 pages. Click any page to open it full screen and zoom.
+</script>
+
+<script type="text/markdown" data-id="eee-important-formulas" data-title="EEE-এর গুরুত্বপূর্ণ সূত্রসমূহ — Important EEE formulas" data-cat="eee" data-kind="reading" data-date="2026-12-02" data-tags="formulas,transformer,ac circuits" data-pages="80" data-dir="notes/eee-important-formulas" data-ratio="1000/1416" data-summary="An 80-page formula book for quick revision: how a transformer works, turns and current ratios, inductive and capacitive reactance, impedance and many more core EEE formulas with diagrams.">
+An 80-page formula book for quick revision: how a transformer works, turns and current ratios, inductive and capacitive reactance, impedance and many more core EEE formulas with diagrams.
+
+Scroll down to read all 80 pages. Click any page to open it full screen and zoom.
+</script>
+
+<script type="text/markdown" data-id="dc-circuits" data-title="DC Circuits — special hand note" data-cat="eee" data-kind="hand" data-date="2026-12-02" data-tags="dc circuits,current,voltage" data-pages="56" data-dir="notes/dc-circuits" data-ratio="1000/1416" data-summary="Basic Electrical Engineering, Unit I: charge, electric current, voltage and potential difference, and the core DC-circuit concepts, written out by hand with diagrams.">
+Basic Electrical Engineering, Unit I: charge, electric current, voltage and potential difference, and the core DC-circuit concepts, written out by hand with diagrams.
+
+Scroll down to read all 56 pages. Click any page to open it full screen and zoom.
+</script>
+
+<script type="text/markdown" data-id="ac-fundamentals" data-title="AC Fundamentals — hand note" data-cat="eee" data-kind="hand" data-date="2026-12-02" data-tags="ac circuits,frequency,waveform" data-pages="40" data-dir="notes/ac-fundamentals" data-ratio="1000/1416" data-summary="Unit II, A.C. circuits: alternating quantity, cycle, frequency, time period, maximum and peak values and the other basics of alternating current.">
+Unit II, A.C. circuits: alternating quantity, cycle, frequency, time period, maximum and peak values and the other basics of alternating current.
+
+Scroll down to read all 40 pages. Click any page to open it full screen and zoom.
+</script>
+
+<script type="text/markdown" data-id="transformer-theory" data-title="Transformer Theory — hand note" data-cat="eee" data-kind="hand" data-date="2026-12-02" data-tags="transformer,magnetism,b-h curve" data-pages="37" data-dir="notes/transformer-theory" data-ratio="1000/1416" data-summary="Unit III, Transformers: magnetic field and flux, flux density, field strength, MMF, permeability, the B-H curve and the theory of transformers.">
+Unit III, Transformers: magnetic field and flux, flux density, field strength, MMF, permeability, the B-H curve and the theory of transformers.
+
+Scroll down to read all 37 pages. Click any page to open it full screen and zoom.
+</script>
+
+<script type="text/markdown" data-id="eee-figures" data-title="Various types of EEE figures" data-cat="eee" data-kind="hand" data-date="2026-12-02" data-tags="diagrams,communication,figures" data-pages="30" data-dir="notes/eee-figures" data-ratio="1000/1416" data-summary="Hand-drawn diagrams for revision: communication-system block diagrams, analog telephony and other figures that often come up in exams.">
+Hand-drawn diagrams for revision: communication-system block diagrams, analog telephony and other figures that often come up in exams.
+
+Scroll down to read all 30 pages. Click any page to open it full screen and zoom.
+</script>
+
+<script type="text/markdown" data-id="geometry-notes" data-title="Full Geometry Notes" data-cat="eee" data-kind="reading" data-date="2026-12-02" data-tags="geometry,math,formulas" data-pages="3" data-dir="notes/geometry-notes" data-ratio="1000/1416" data-summary="A compact geometry sheet: polygons, interior and exterior angles, areas, and the volume and surface area of 3D shapes — handy for engineering maths.">
+A compact geometry sheet: polygons, interior and exterior angles, areas, and the volume and surface area of 3D shapes — handy for engineering maths.
+
+Scroll down to read all 3 pages. Click any page to open it full screen and zoom.
+</script>
+
+</section>
+
+<!-- reader panel -->
+<div class="reader" id="reader" role="dialog" aria-modal="true" aria-labelledby="rTitle">
+  <div class="rpanel">
+    <div class="rbar"><span class="path" id="rPath"></span><button class="btn" id="rCopy" type="button">Copy link</button><button class="icon-btn" id="rClose" type="button" aria-label="Close note">✕</button></div>
+    <div class="rprog"><i id="rProg"></i></div>
+    <div class="rbody" id="rBody"></div>
+  </div>
+</div>
+
 <!-- ================= OFFLINE MODE: photo reel (edit the REEL list in the script) ================= -->
 <section class="band" id="offline" style="padding-top:0">
   <div class="wrap">
@@ -519,7 +821,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 </section>
 
 <!-- ================= CONTACT ================= -->
-<section class="band" id="contact" style="background:var(--bg2)">
+<section class="band" id="contact">
+  <canvas class="fx" id="sonar" aria-hidden="true"></canvas>
   <div class="wrap">
     <div class="sec-head reveal"><div><span class="kicker">ssh sakib@contact</span><h2>Let's connect</h2></div><p>Open to internships, lab collaborations, CTF teams and web projects.</p></div>
     <div class="contact">
@@ -539,6 +842,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 </section>
 </main>
 
+<div class="spine" id="spine" aria-hidden="true"></div>
 <footer><div class="wrap"><span>© <span id="yr"></span> Md Sheybul Alif Sakib</span><span class="mono">built with HTML · CSS · JS</span></div></footer>
 
 <!-- ================= LIGHTBOX ================= -->
@@ -570,7 +874,7 @@ const SKILLS = [
   { n:'Network Security', cat:'cyber', focus:true, proof:'Cisco Networking Basics · OPSWAT ICIP', d:'Traffic analysis, ports & services, firewalls and secure network design.', i:'shield' },
   { n:'Ethical Hacking', cat:'cyber', focus:true, proof:'Udemy Ethical Hacking Mastery · TryHackMe', d:'Hands-on security practice in legal labs: recon, enumeration, exploitation basics.', i:'target' },
   { n:'Linux & System Analysis', cat:'cyber', focus:true, proof:'TryHackMe labs', d:'Command line, permissions, processes, logs and system hardening.', i:'term' },
-  { n:'Python', cat:'prog', d:'Automation, scripting and small security tools.', i:'code' },
+  { n:'Python', cat:'prog', proof:'Udemy Python for Beginners', d:'Automation, scripting and small security tools.', i:'code' },
   { n:'C', cat:'prog', d:'Fundamentals, memory and low-level problem solving.', i:'chip' },
   { n:'JavaScript', cat:'web', d:'Interactive pages and DOM scripting.', i:'code' },
   { n:'HTML5 & CSS3', cat:'web', d:'Semantic, responsive layouts and modern CSS.', i:'layout' },
@@ -617,6 +921,7 @@ const CERTIFICATES = [
   { title:'Networking Basics — Verified Student Credential', issuer:'Cisco Networking Academy', date:'Aug 2026', img:'images/cisco_net_cred.webp', verify:'' },
   { title:'Ethical Hacking Mastery: From Zero To Hacker', issuer:'Udemy', date:'Nov 2025', img:'images/udemy_eh.webp', verify:'https://ude.my/UC-246eb465-bbfc-4780-a6f7-7ca1a66171f9' },
   { title:'Introduction to Cybersecurity', issuer:'Cisco Networking Academy', date:'Apr 2025', img:'images/cisco_cyber.webp', verify:'' },
+  { title:'Python for Beginners — Learn All the Basics of Python', issuer:'Udemy', date:'Dec 2023', img:'images/udemy_py.webp', verify:'https://ude.my/UC-62313739-bd1a-4ad0-b36e-42a2b36ad758' },
   { title:'Professional Outsourcing Training — Digital Marketing (200 hrs)', issuer:'Learning & Earning Development Project, ICT Division', date:'2020', img:'images/ledp.webp', verify:'' },
 ];
 
@@ -702,6 +1007,10 @@ $('#certGrid').addEventListener('click',e=>{const b=e.target.closest('.thumb');i
 const photoFigs=[...document.querySelectorAll('figure[data-lb]')];
 const PHOTOS=photoFigs.map(f=>({src:f.querySelector('img').src,cap:f.dataset.cap}));
 photoFigs.forEach((f,i)=>f.addEventListener('click',()=>openLB(PHOTOS,i)));
+const wins=[...document.querySelectorAll('#collage .win')];
+const swapWins=()=>wins.forEach(w=>{const toFront=w.classList.contains('back');w.classList.toggle('front',toFront);w.classList.toggle('back',!toFront);w.classList.remove('swap');if(toFront&&!reduce){void w.offsetWidth;w.classList.add('swap')}});
+$('#collage').addEventListener('click',e=>{const w=e.target.closest('.win');if(w&&w.classList.contains('back')){e.stopPropagation();swapWins()}},true);
+$('#collage').addEventListener('keydown',e=>{const w=e.target.closest('.win');if(w&&(e.key==='Enter'||e.key===' ')){e.preventDefault();w.click()}});
 $('#lbX').onclick=closeLB; $('#lbP').onclick=()=>step(-1); $('#lbN').onclick=()=>step(1);
 lb.addEventListener('click',e=>{if(e.target===lb)closeLB()});
 document.addEventListener('keydown',e=>{if(!lb.classList.contains('open'))return;if(e.key==='Escape')closeLB();if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1)});
@@ -756,6 +1065,144 @@ stage.addEventListener('pointerup',e=>{if(sx===null)return;const dx=e.clientX-sx
 stage.addEventListener('click',e=>{if(moved||e.target.closest('button'))return;openLB(REEL_SET,ri)});
 const reelIO=new IntersectionObserver(([en])=>{visible=en.isIntersecting},{threshold:.35});reelIO.observe(stage);
 
+/* ---------- Knowledge Vault: notes from <script type="text/markdown"> blocks ---------- */
+// Learning roadmap. Notes use data-cat="p1" … "p10" or "eee".
+const PHASES=[
+  {id:'p1',name:'Networking Fundamentals',topics:'OSI & TCP/IP, IP addressing & subnetting, ports & protocols, DNS, DHCP, routing & switching'},
+  {id:'p2',name:'Linux Fundamentals',topics:'Shell & file system, permissions, users, processes & services, package managers, Bash scripting'},
+  {id:'p3',name:'Cyber Security Fundamentals',topics:'CIA triad, threats & attack types, cryptography basics, authentication, risk & security policies'},
+  {id:'p4',name:'Web Security',topics:'HTTP & cookies, OWASP Top 10, SQL injection, XSS, CSRF, auth & sessions, Burp Suite'},
+  {id:'p5',name:'Reconnaissance & Scanning',topics:'OSINT & footprinting, DNS enumeration, Nmap, service & version detection, enumeration'},
+  {id:'p6',name:'Vulnerability Assessment & Pentesting',topics:'CVEs & CVSS, vulnerability scanners, exploitation basics, privilege escalation, reporting'},
+  {id:'p7',name:'Digital Forensics',topics:'Evidence handling & chain of custody, disk & memory forensics, timelines, Autopsy, Volatility'},
+  {id:'p8',name:'Malware & Reverse Engineering',topics:'Malware types, static & dynamic analysis, sandboxes, assembly basics, Ghidra'},
+  {id:'p9',name:'SOC / Blue Team',topics:'Logs & SIEM, detection rules, alert triage, incident response, threat hunting'},
+  {id:'p10',name:'Advanced Cyber Security',topics:'Active Directory, cloud security, red teaming, exploit development, threat intelligence'},
+  {id:'eee',name:'EEE Notes',topics:'Circuits, electronics, signals & systems, power, machines and lab formulas'},
+];
+const PH=Object.fromEntries(PHASES.map((p,i)=>[p.id,{...p,label:p.id==='eee'?'EEE':'PHASE '+String(i+1).padStart(2,'0')}]));
+const NOTES=[...document.querySelectorAll('script[type="text/markdown"][data-id]')].map(el=>({
+  id:el.dataset.id,title:el.dataset.title||el.dataset.id,cat:PH[el.dataset.cat]?el.dataset.cat:'p3',
+  kind:['reading','hand'].includes(el.dataset.kind)?el.dataset.kind:'mine',pages:+el.dataset.pages||0,dir:el.dataset.dir||'',ratio:el.dataset.ratio||'1000/1414',date:el.dataset.date||'',tags:(el.dataset.tags||'').split(',').map(t=>t.trim()).filter(Boolean),
+  summary:el.dataset.summary||'',img:el.dataset.img||'',md:el.textContent.replace(/^\n+|\s+$/g,'')}))
+  .sort((a,b)=>b.date.localeCompare(a.date));
+// small, safe Markdown renderer (headings, lists, tables, code, quotes, links, bold, italics, images)
+const inline=t=>esc(t)
+  .replace(/`([^`]+)`/g,'<code>$1</code>')
+  .replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g,(m,a,u)=>/^(https?:|images\/|data:image\/)/.test(u)?`<img src="${u}" alt="${a}" loading="lazy">`:m)
+  .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g,(m,a,u)=>/^(https?:|#|mailto:)/.test(u)?`<a href="${u}" target="_blank" rel="noopener">${a}</a>`:a)
+  .replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>').replace(/(^|[\s(])\*([^*\s][^*]*)\*/g,'$1<em>$2</em>');
+const mdToHtml=src=>{const L=src.split('\n');let h='',i=0;
+  while(i<L.length){const l=L[i];
+    if(/^```/.test(l)){let c=[];i++;while(i<L.length&&!/^```/.test(L[i]))c.push(L[i++]);i++;h+=`<pre><button class="cp" type="button">Copy</button><code>${esc(c.join('\n'))}</code></pre>`;continue}
+    let m;
+    if(m=l.match(/^(#{1,3})\s+(.*)/)){const n=Math.min(3,m[1].length+1);h+=`<h${n}>${inline(m[2])}</h${n}>`;i++;continue}
+    if(/^>\s?/.test(l)){let q=[];while(i<L.length&&/^>\s?/.test(L[i]))q.push(L[i++].replace(/^>\s?/,''));h+=`<blockquote>${inline(q.join(' '))}</blockquote>`;continue}
+    if(/^\|.*\|\s*$/.test(l)){let r=[];while(i<L.length&&/^\|.*\|\s*$/.test(L[i]))r.push(L[i++]);const cells=x=>x.trim().slice(1,-1).split('|').map(c=>c.trim());
+      const body=r.filter((x,j)=>!(j===1&&/^\|[\s:|-]+\|$/.test(x.trim())));
+      h+='<table>'+body.map((x,j)=>`<tr>${cells(x).map(c=>j?`<td>${inline(c)}</td>`:`<th>${inline(c)}</th>`).join('')}</tr>`).join('')+'</table>';continue}
+    if(/^\s*[-*]\s+/.test(l)){let it=[];while(i<L.length&&/^\s*[-*]\s+/.test(L[i]))it.push(L[i++].replace(/^\s*[-*]\s+/,''));h+=`<ul>${it.map(x=>`<li>${inline(x)}</li>`).join('')}</ul>`;continue}
+    if(/^\s*\d+[.)]\s+/.test(l)){let it=[];while(i<L.length&&(/^\s*\d+[.)]\s+/.test(L[i])||/^```/.test(L[i]))){if(/^```/.test(L[i])){let c=[];i++;while(i<L.length&&!/^```/.test(L[i]))c.push(L[i++]);i++;it[it.length-1]+=`\u0000${esc(c.join('\n'))}`;continue}it.push(L[i++].replace(/^\s*\d+[.)]\s+/,''))}
+      h+=`<ol>${it.map(x=>{const [t,...code]=x.split('\u0000');return `<li>${inline(t)}${code.map(c=>`<pre><button class="cp" type="button">Copy</button><code>${c}</code></pre>`).join('')}</li>`}).join('')}</ol>`;continue}
+    if(!l.trim()){i++;continue}
+    let p=[];while(i<L.length&&L[i].trim()&&!/^(```|#{1,3}\s|>|\||\s*[-*]\s|\s*\d+[.)]\s)/.test(L[i]))p.push(L[i++]);h+=`<p>${inline(p.join(' '))}</p>`}
+  return h};
+const KIND={mine:'my notes',reading:'reading notes',hand:'hand note'};
+const pg=n=>`${n.dir}/p${String(1).padStart(3,'0')}.webp`;
+const readMin=md=>Math.max(1,Math.round(md.split(/\s+/).length/200));
+const fmtDate=d=>{if(!d)return'';const t=new Date(d+'T00:00:00');return isNaN(t)?d:t.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})};
+let vcat='all',vq='',vList=NOTES;
+const pcount=id=>NOTES.filter(n=>n.cat===id).length;
+const CYBER=PHASES.filter(p=>p.id!=='eee');
+const cyberN=NOTES.filter(n=>n.cat!=='eee').length, eeeN=pcount('eee'), eeePages=NOTES.filter(n=>n.cat==='eee').reduce((t,n)=>t+n.pages,0);
+const ICO_SHIELD='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>';
+const ICO_BOLT='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>';
+$('#tracks').innerHTML=`
+  <button type="button" class="trk" data-t="cyber" aria-pressed="false"><span class="top">TRACK 01 · /vault/cyber<span class="lock">🔒 locked</span></span>
+    <span class="big"><span>${ICO_SHIELD}</span><b>Cyber Security</b></span>
+    <p>A ten-phase roadmap: networking → Linux → web security → recon → pentesting → forensics → malware → SOC → advanced.</p>
+    <span class="stats"><em>10 phases</em><em>${cyberN} notes</em><em>${CYBER.filter(p=>pcount(p.id)).length} phases active</em></span></button>
+  <button type="button" class="trk eee" data-t="eee" aria-pressed="false"><span class="top">TRACK 02 · /vault/eee<span class="lock">🔒 locked</span></span>
+    <span class="big"><span>${ICO_BOLT}</span><b>EEE</b></span>
+    <p>Engineering notes: DC & AC circuits, transformers, electronics & semiconductors, formulas and diagrams.</p>
+    <span class="stats"><em>${eeeN} notes</em><em>${eeePages} pages</em><em>hand notes</em></span></button>`;
+let vtrack=null;
+const placeStations=()=>{const w=$('#lvlmap').clientWidth,cols=w<520?2:w<820?3:5;$('#stations').style.setProperty('--cols',cols);
+  [...$('#stations').children].forEach((el,k)=>{const r=Math.floor(k/cols),c=k%cols;el.style.gridRow=r+1;el.style.gridColumn=(r%2?cols-c:c+1)});drawLvl()};
+const drawLvl=()=>{const map=$('#lvlmap'),svgEl=$('#lvlpath');if(map.hidden)return;const mb=map.getBoundingClientRect();
+  const seg=([x0,y0],[x,y])=>{if(Math.abs(y-y0)<4)return ` L${x},${y}`;const ex=x0>mb.width/2?mb.width-8:8;return ` L${ex},${y0} L${ex},${y} L${x},${y}`};
+  const pts=[...$('#stations').children].map(el=>{const r=el.querySelector('.ring').getBoundingClientRect();return [r.left-mb.left+r.width/2,r.top-mb.top+r.height/2]});
+  if(!pts.length)return;let d=`M${pts[0][0]},${pts[0][1]}`;
+  for(let k=1;k<pts.length;k++)d+=seg(pts[k-1],pts[k])
+  let last=-1;CYBER.forEach((p,k)=>{if(pcount(p.id))last=k});
+  let dl='';if(last>0){dl=`M${pts[0][0]},${pts[0][1]}`;for(let k=1;k<=last;k++)dl+=seg(pts[k-1],pts[k])}
+  svgEl.innerHTML=`<path class="b" d="${d}"/>${dl?`<path class="l" d="${dl}"/>`:''}${reduce?'':`<path class="p" d="${d}"/>`}`};
+$('#stations').innerHTML=CYBER.map((p,k)=>{const c=pcount(p.id);return `<button type="button" class="stn${c?' has':''}" data-c="${p.id}" aria-pressed="false" title="${esc(p.topics)}">
+  <span class="ring">${String(k+1).padStart(2,'0')}${c?`<small>${c}</small>`:''}</span><b>${esc(p.name)}</b><i>${c?`${c} note${c>1?'s':''}`:'🔒 coming soon'}</i></button>`}).join('');
+const lvlRO=new ResizeObserver(placeStations);lvlRO.observe($('#lvlmap'));
+const openTrack=t=>{vtrack=t;const pane=$('#trackPane');
+  $('#tracks').classList.toggle('chosen',!!t);
+  $('#tracks').querySelectorAll('.trk').forEach(b=>{const on=b.dataset.t===t;b.setAttribute('aria-pressed',on);b.querySelector('.lock').textContent=on?'🔓 unlocked':'🔒 locked'});
+  $('#vhint').hidden=!!t;
+  if(!t){pane.hidden=true;return}
+  pane.hidden=false;pane.style.animation='none';void pane.offsetWidth;pane.style.animation='';
+  $('#lvlmap').hidden=t!=='cyber';$('#vAll').hidden=t!=='cyber';
+  vq='';$('#vq').value='';setPhase(t==='cyber'?'cyber':'eee');if(t==='cyber')placeStations()};
+const setPhase=id=>{vcat=id;$('#stations').querySelectorAll('.stn').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===id));
+  const p=PH[id];
+  $('#phaseHead').innerHTML=id==='cyber'?`<span class="k">TRACK 01 · ALL PHASES</span><h3>Cyber Security notes</h3><p>Every note from the ten phases. Tap a phase on the map above to focus on it.</p>`
+    :p?`<span class="k">${p.label}</span><h3>${esc(p.name)}</h3><p>${esc(p.topics)}</p>`:'';
+  $('#vAll').style.display=id==='cyber'||vtrack!=='cyber'?'none':'';renderVault()};
+const renderVault=()=>{const q=vq.toLowerCase();
+  vList=NOTES.filter(n=>(vcat==='cyber'?n.cat!=='eee':n.cat===vcat)&&(!q||(n.title+' '+n.summary+' '+n.tags.join(' ')+' '+n.md).toLowerCase().includes(q)));
+  $('#vcount').textContent=`${vList.length} note${vList.length===1?'':'s'}${q?` matching "${vq}"`:''} · ${vcat==='cyber'?'cyber security':vcat==='eee'?'EEE':PH[vcat].label.toLowerCase()}`;
+  $('#vgrid').innerHTML=vList.length?vList.map(n=>`<button type="button" class="card vnote" data-id="${esc(n.id)}">
+    ${n.pages?`<span class="cover"><img src="${esc(pg(n))}" alt="" loading="lazy"><em>${n.pages} pages</em></span>`:''}<span class="fn"><span>~/vault/${esc(n.cat)}/${esc(n.id)}${n.pages?'.pdf':'.md'}</span><span>${PH[n.cat].label}</span></span>
+    <h3 class="vtitle" data-t="${esc(n.title)}">${esc(n.title)}</h3>
+    <p>${esc(n.summary)}</p>
+    <span class="meta"><span class="kind ${n.kind}">${KIND[n.kind]}</span>${n.tags.slice(0,3).map(t=>`<span class="tag">#${esc(t)}</span>`).join('')}</span>
+    <span class="open">Open note → <span class="mono" style="color:var(--muted);font-size:12px;float:right">${esc(fmtDate(n.date))}</span></span></button>`).join('')
+    :`<div class="vempty">${vq?'grep: no notes match — try another word':`${esc(vcat==='cyber'?'Cyber Security':PH[vcat]?.name||'This phase')} — notes are on the way. Check back soon.`}</div>`};
+openTrack(null);
+$('#tracks').addEventListener('click',e=>{const b=e.target.closest('.trk');if(b)openTrack(b.dataset.t===vtrack?null:b.dataset.t)});
+$('#stations').addEventListener('click',e=>{const b=e.target.closest('.stn');if(b)setPhase(b.dataset.c===vcat?'cyber':b.dataset.c)});
+$('#vAll').addEventListener('click',()=>setPhase('cyber'));
+$('#vq').addEventListener('input',e=>{vq=e.target.value.trim();renderVault()});
+// scramble-decrypt the title on hover
+const GLYPH='#$%&*+<>?/\\01';
+$('#vgrid').addEventListener('pointerover',e=>{const c=e.target.closest('.vnote');if(!c||reduce||c.dataset.busy)return;const h=c.querySelector('.vtitle'),t=h.dataset.t;c.dataset.busy=1;let f=0;
+  const id=setInterval(()=>{f++;const k=Math.floor(t.length*f/14);h.textContent=t.slice(0,k)+[...t.slice(k)].map(ch=>ch===' '?' ':GLYPH[Math.random()*GLYPH.length|0]).join('');if(f>=14){clearInterval(id);h.textContent=t;delete c.dataset.busy}},28)});
+// reader
+const reader=$('#reader'),rBody=$('#rBody');let rIdx=-1,rLast=null;
+const openNote=(id,push=true)=>{const i=NOTES.findIndex(n=>n.id===id);if(i<0)return;rIdx=i;const n=NOTES[i];
+  if(!reader.classList.contains('open'))rLast=document.activeElement;
+  $('#rPath').innerHTML=`~/vault/${esc(n.cat)}/<b>${esc(n.id)}${n.pages?'.pdf':'.md'}</b>${n.pages?` · <span id="rPg">page 1 / ${n.pages}</span>`:''}`;
+  const same=NOTES.filter(x=>(x.cat==='eee')===(n.cat==='eee')),j=same.indexOf(n),prev=same[j-1],next=same[j+1];
+  rBody.innerHTML=`<span class="kind ${n.kind}" style="font:600 12px 'JetBrains Mono',monospace;padding:3px 8px;border-radius:6px">${KIND[n.kind]}</span>
+    <h1 id="rTitle">${esc(n.title)}</h1>
+    <div class="rmeta"><span>${esc(fmtDate(n.date))}</span><span>· ${readMin(n.md)} min read</span><span>· ${esc(PH[n.cat].label)} — ${esc(PH[n.cat].name)}</span>${n.tags.map(t=>`<span class="tag">#${esc(t)}</span>`).join('')}</div>
+    ${n.img?`<img src="${esc(n.img)}" alt="Handwritten page: ${esc(n.title)}" style="border-radius:12px;border:1px solid var(--line);margin-bottom:20px">`:''}
+    <div class="md">${mdToHtml(n.md)}</div>
+    ${n.pages?`<div class="pages">${Array.from({length:n.pages},(_,k)=>`<figure class="pgf" data-p="${k}"><img src="${esc(n.dir)}/p${String(k+1).padStart(3,'0')}.webp" alt="${esc(n.title)} — page ${k+1}" loading="lazy" style="aspect-ratio:${esc(n.ratio)}"><figcaption>page ${k+1} / ${n.pages}</figcaption></figure>`).join('')}</div>`:''}
+    <div class="rnav">${prev?`<button class="btn" type="button" data-go="${esc(prev.id)}">← ${esc(prev.title)}</button>`:''}${next?`<button class="btn" type="button" data-go="${esc(next.id)}">${esc(next.title)} →</button>`:''}</div>`;
+  reader.classList.add('open');document.body.style.overflow='hidden';rBody.scrollTop=0;$('#rProg').style.width='0';
+  if(push&&location.hash!=='#note-'+n.id)history.replaceState(null,'','#note-'+n.id);
+  $('#rClose').focus()};
+const closeNote=()=>{if(!reader.classList.contains('open'))return;reader.classList.remove('open');document.body.style.overflow='';
+  if(location.hash.startsWith('#note-'))history.replaceState(null,'',location.pathname+location.search);rLast&&rLast.focus()};
+$('#vgrid').addEventListener('click',e=>{const c=e.target.closest('.vnote');if(c)openNote(c.dataset.id)});
+$('#rClose').addEventListener('click',closeNote);
+reader.addEventListener('click',e=>{const f=e.target.closest('.pgf');if(f){const n=NOTES[rIdx];openLB(Array.from({length:n.pages},(_,k)=>({src:`${n.dir}/p${String(k+1).padStart(3,'0')}.webp`,cap:`${n.title} — page ${k+1}`})),+f.dataset.p);return}
+  if(e.target===reader)closeNote();const g=e.target.closest('[data-go]');if(g)openNote(g.dataset.go);
+  const cp=e.target.closest('.cp');if(cp){const code=cp.nextElementSibling.textContent;navigator.clipboard.writeText(code).then(()=>{cp.textContent='Copied ✓'},()=>{cp.textContent='Select & copy'});setTimeout(()=>cp.textContent='Copy',1800)}});
+rBody.addEventListener('scroll',()=>{const m=rBody.scrollHeight-rBody.clientHeight;$('#rProg').style.width=(m>0?rBody.scrollTop/m*100:100)+'%';
+  const ind=$('#rPg');if(ind){const mid=rBody.getBoundingClientRect().top+rBody.clientHeight*.4;let cur=0;rBody.querySelectorAll('.pgf').forEach((f,k)=>{if(f.getBoundingClientRect().top<mid)cur=k});ind.textContent=`page ${cur+1} / ${NOTES[rIdx].pages}`}});
+$('#rCopy').addEventListener('click',async e=>{const b=e.currentTarget,url=location.href.split('#')[0]+'#note-'+NOTES[rIdx].id;
+  try{await navigator.clipboard.writeText(url);b.textContent='Copied ✓'}catch(err){b.textContent='Copy failed'}setTimeout(()=>b.textContent='Copy link',1800)});
+document.addEventListener('keydown',e=>{if(reader.classList.contains('open')&&e.key==='Escape')closeNote()});
+const fromHash=()=>{const h=location.hash;if(h.startsWith('#note-'))openNote(h.slice(6),false);else closeNote()};
+addEventListener('hashchange',fromHash);fromHash();
+
 /* ---------- Email copy ---------- */
 $('#copyBtn').addEventListener('click',async e=>{
   const b=e.currentTarget;
@@ -777,10 +1224,10 @@ $('#form').addEventListener('submit',e=>{
 
 /* ---------- Theme toggle ---------- */
 const root=document.documentElement, tb=$('#themeBtn');
-const isLight=()=>root.dataset.theme==='light';
+const isLight=()=>root.dataset.mode==='light';
 const paintBtn=()=>{tb.innerHTML=svg(isLight()?'moon':'sun')};
 paintBtn();
-tb.addEventListener('click',()=>{root.dataset.theme=isLight()?'dark':'light';try{localStorage.setItem('theme',root.dataset.theme)}catch(e){}paintBtn()});
+tb.addEventListener('click',()=>{root.dataset.mode=isLight()?'dark':'light';try{localStorage.setItem('mode',root.dataset.mode)}catch(e){}paintBtn()});
 
 /* ---------- Mobile menu ---------- */
 const menu=$('#menu'), burger=$('#burger');
@@ -790,17 +1237,21 @@ menu.addEventListener('click',e=>{if(e.target.tagName==='A'){menu.classList.remo
 /* ---------- Hero terminal: types a command, then "decrypts" the answer ----------
    Edit WHOAMI to change what the terminal shows: [command, output]. */
 const WHOAMI=[
-  ['whoami','EEE Undergraduate @ Sonargaon University'],
-  ['cat focus.txt','Cybersecurity Practitioner'],
-  ['sudo ./hack --ethical','Ethical Hacker in training'],
-  ['nmap -sV curiosity','Network Security Explorer'],
-  ['ping tryhackme.com','CTF Player · codebreaker20'],
-  ['tail -f /var/log/auth.log','Log Hunter & Linux Analyst'],
-  ['python3 automate.py','Python Scripter'],
-  ['gcc circuit.c -o calc','C Programmer'],
-  ['ls ~/journey','Circuits → Code → Security'],
-  ['npm run build','Web Builder · HTML · CSS · JS'],
-  ['uptime','Always learning — uptime ∞'],
+  ['whoami','⚡ EEE Student | 🔐 Cybersecurity Enthusiast'],
+  ['cat focus.txt','💻 Ethical Hacking · Network Security · Linux'],
+  ['echo $MISSION','🛡️ Passionate about securing the digital world'],
+  ['./explore --tech','🌐 Exploring technology & digital innovation'],
+  ['cat status.log','⚙️ Electrical Engineer in progress | Cybersecurity Researcher'],
+  ['id -Gn','🎓 EEE Undergraduate @ Sonargaon University | Information Security Learner'],
+  ['sudo ./hack --ethical','🧪 Ethical Hacking & Network Security Enthusiast'],
+  ['cat goals.txt','🎯 Aspiring Cybersecurity Specialist'],
+  ['git log --future','🚀 Future Security Engineer'],
+  ['nmap -sV curiosity','📡 Network Security Explorer'],
+  ['ping tryhackme.com','🏴 CTF Player · codebreaker20'],
+  ['tail -f /var/log/auth.log','🔎 Log Hunter & Linux Analyst'],
+  ['python3 automate.py','🐍 Python Scripter · C Programmer'],
+  ['ls ~/journey','🔌 Circuits → Code → Security'],
+  ['uptime','♾️ Always learning — uptime ∞'],
 ];
 const tcmd=$('#tcmd'), tout=$('#tout');
 if(reduce){tcmd.textContent=WHOAMI[0][0];tout.textContent=WHOAMI[0][1]}
@@ -808,8 +1259,8 @@ else{
   const GLY='!<>-_\\/[]{}=+*^?#01%$&';
   const sleep=ms=>new Promise(r=>setTimeout(r,ms));
   const typeCmd=async t=>{for(let i=1;i<=t.length;i++){tcmd.textContent=t.slice(0,i);await sleep(55+Math.random()*60)}};
-  const decrypt=t=>new Promise(res=>{let f=0;const total=24;const id=setInterval(()=>{f++;const k=Math.floor(t.length*f/total);
-    tout.textContent=t.slice(0,k)+[...t.slice(k)].map(ch=>ch===' '?' ':GLY[Math.random()*GLY.length|0]).join('');
+  const decrypt=t=>new Promise(res=>{let f=0;const total=24,C=[...t];const id=setInterval(()=>{f++;const k=Math.floor(C.length*f/total);
+    tout.textContent=C.slice(0,k).join('')+C.slice(k).map(ch=>ch===' '?' ':GLY[Math.random()*GLY.length|0]).join('');
     if(f>=total){clearInterval(id);tout.textContent=t;res()}},32)});
   (async()=>{let i=0;while(true){const [c,o]=WHOAMI[i];tcmd.textContent='';tout.textContent='';
     await sleep(350);await typeCmd(c);await sleep(260);await decrypt(o);await sleep(2300);i=(i+1)%WHOAMI.length}})();
@@ -891,6 +1342,87 @@ const draw=()=>{
 const heroIO=new IntersectionObserver(([en])=>{const was=running;running=en.isIntersecting;if(running&&!was&&!reduce)requestAnimationFrame(draw)});
 heroIO.observe(cv);
 draw();
+
+/* ---------- 1. Scroll circuit: a PCB trace down the left gutter lights up as you scroll ---------- */
+{
+  const host=$('#spine'), NS='http://www.w3.org/2000/svg';
+  const SECS=[['about','about'],['skills','skills'],['projects','projects'],['certificates','certs'],['education','edu'],['vault','vault'],['offline','offline'],['contact','contact']];
+  let samples=[], total=0, lit, head, nodes=[];
+  const build=()=>{
+    const docH=document.documentElement.scrollHeight, vw=document.documentElement.clientWidth;
+    const gutter=(vw-1200)/2;                        // free space left of the content
+    const x=gutter>70?gutter-34:Math.max(7,Math.min(14,vw*.02)), j=gutter>70?12:5;
+    const showLbl=gutter>150;
+    const pts=SECS.map(([id,l])=>{const el=document.getElementById(id);return el?{y:el.getBoundingClientRect().top+scrollY+70,l}:null}).filter(Boolean);
+    if(!pts.length)return;
+    const y0=pts[0].y-60, yEnd=document.querySelector('footer').getBoundingClientRect().top+scrollY-10;
+    // PCB style: straight runs with 45° jogs between nodes
+    let d=`M${x},${y0}`;
+    pts.forEach((p,i)=>{const nx=i%2?x:x+j;d+=` L${i%2?x+j:x},${p.y-40} L${nx},${p.y-40+j} L${nx},${p.y}`; p.x=nx});
+    d+=` L${pts[pts.length-1].x},${yEnd}`;
+    host.style.height=docH+'px';
+    host.innerHTML=`<svg width="${vw}" height="${docH}"><defs><linearGradient id="spineGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--cyan)"/><stop offset="1" stop-color="var(--emerald)"/></linearGradient></defs>
+      <path class="base" d="${d}"/><path class="lit" d="${d}"/>
+      ${pts.map(p=>`<circle class="nd" cx="${p.x}" cy="${p.y}" r="6"/>${showLbl?`<text class="lbl" x="${p.x+14}" y="${p.y+4}">${p.l}</text>`:''}`).join('')}
+      <circle class="head" r="3.5" cx="${x}" cy="${y0}"/></svg>`;
+    lit=host.querySelector('.lit'); head=host.querySelector('.head');
+    nodes=pts.map((p,i)=>({y:p.y,c:host.querySelectorAll('.nd')[i],t:host.querySelectorAll('.lbl')[i]}));
+    total=lit.getTotalLength(); samples=[];
+    for(let L=0;L<=total;L+=8){const pt=lit.getPointAtLength(L);samples.push([pt.y,L])}
+    lit.style.strokeDasharray=total; update();
+  };
+  const update=()=>{
+    if(!lit)return;
+    const yNow=scrollY+innerHeight*.62;
+    let L=0;for(const [y,l] of samples){if(y<=yNow)L=l;else break}
+    lit.style.strokeDashoffset=total-L;
+    const p=lit.getPointAtLength(L);head.setAttribute('cx',p.x);head.setAttribute('cy',p.y);head.style.opacity=L>0&&L<total?1:0;
+    nodes.forEach(n=>{const on=n.y<=yNow;n.c.classList.toggle('on',on);n.t&&n.t.classList.toggle('on',on)});
+  };
+  let raf=0;addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;update()})},{passive:true});
+  let rt;const spineRO=new ResizeObserver(()=>{clearTimeout(rt);rt=setTimeout(build,150)});spineRO.observe(document.body);
+  addEventListener('load',build);build();
+}
+
+/* ---------- 2. Matrix rain in the Knowledge Vault ---------- */
+{
+  const cv=$('#rain'), ctx=cv.getContext('2d'), CH='01アイウエオカキ0123456789abcdef{}<>/#$';
+  let W=0,H=0,cols=[],on=false,last=0;const FS=15;
+  const size=()=>{const d=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0);
+    cols=Array.from({length:Math.ceil(W/22)},()=>({y:Math.random()*H,v:.6+Math.random()*1.4}))};
+  const rainRO=new ResizeObserver(size);rainRO.observe(cv);size();
+  const frame=t=>{if(!on)return;requestAnimationFrame(frame);if(t-last<50)return;last=t;
+    ctx.globalCompositeOperation='destination-out';ctx.fillStyle='rgba(0,0,0,.12)';ctx.fillRect(0,0,W,H);ctx.globalCompositeOperation='source-over';
+    const c1=getComputedStyle(root).getPropertyValue('--emerald').trim(), c2=getComputedStyle(root).getPropertyValue('--cyan').trim();
+    ctx.font=`${FS}px "JetBrains Mono",monospace`;
+    cols.forEach((col,i)=>{const ch=CH[Math.random()*CH.length|0];
+      ctx.globalAlpha=.55;ctx.fillStyle=i%3?c1:c2;ctx.fillText(ch,i*22+4,col.y);
+      ctx.globalAlpha=.9;ctx.fillStyle='#d9fff0';if(Math.random()<.04)ctx.fillText(ch,i*22+4,col.y);
+      col.y+=FS*col.v*.5;if(col.y>H+20){col.y=-20-Math.random()*200;col.v=.6+Math.random()*1.4}});
+    ctx.globalAlpha=1};
+  if(!reduce){const rainIO=new IntersectionObserver(([en])=>{const was=on;on=en.isIntersecting;if(on&&!was)requestAnimationFrame(frame)});rainIO.observe(cv)}
+  cv.style.opacity=.22;
+}
+
+/* ---------- 3. Sonar waves in Contact: rings follow the pointer, plus a slow beacon ---------- */
+{
+  const sec=$('#contact'), cv=$('#sonar'), ctx=cv.getContext('2d');
+  let W=0,H=0,rings=[],vis=false,running=false,lastSpawn=0,lx=-999,ly=-999;
+  const size=()=>{const d=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0)};
+  const sonarRO=new ResizeObserver(size);sonarRO.observe(cv);size();
+  const spawn=(x,y,big)=>{rings.push({x,y,r:4,max:big?260:170,a:big?.55:.4});if(!running){running=true;requestAnimationFrame(loop)}};
+  const loop=()=>{ctx.clearRect(0,0,W,H);const c=getComputedStyle(root).getPropertyValue('--cyan').trim(),e=getComputedStyle(root).getPropertyValue('--emerald').trim();
+    rings=rings.filter(r=>r.r<r.max);
+    rings.forEach((r,i)=>{r.r+=2.2;const k=1-r.r/r.max;ctx.globalAlpha=r.a*k;ctx.strokeStyle=i%2?e:c;ctx.lineWidth=2;ctx.beginPath();ctx.arc(r.x,r.y,r.r,0,7);ctx.stroke()});
+    ctx.globalAlpha=1;if(rings.length)requestAnimationFrame(loop);else running=false};
+  if(!reduce){
+    sec.addEventListener('pointermove',e=>{const b=cv.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top,now=performance.now();
+      if(now-lastSpawn>140&&Math.hypot(x-lx,y-ly)>30){spawn(x,y);lastSpawn=now;lx=x;ly=y}});
+    sec.addEventListener('pointerdown',e=>{const b=cv.getBoundingClientRect();spawn(e.clientX-b.left,e.clientY-b.top,true)});
+    const sonarIO=new IntersectionObserver(([en])=>{vis=en.isIntersecting});sonarIO.observe(cv);
+    setInterval(()=>{if(vis&&!document.hidden){const em=$('#copyBtn').getBoundingClientRect(),b=cv.getBoundingClientRect();spawn(em.left-b.left+em.width/2,em.top-b.top+em.height/2,true)}},2600);
+  }
+}
 
 $('#yr').textContent=new Date().getFullYear();
 }
