@@ -62,19 +62,42 @@ h3{font-size:19px}
 /* ========== 4. NAVBAR ========== */
 .nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:color-mix(in srgb,var(--bg) 78%,transparent);border-bottom:1px solid var(--line)}
 .nav .wrap{display:flex;align-items:center;gap:18px;height:66px}
-.logo{font:700 18px "Space Grotesk",sans-serif;text-decoration:none;display:flex;align-items:center;gap:10px}
-.logo b{display:grid;place-items:center;width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,var(--cyan),var(--emerald));color:#04131a;font-size:14px}
-.menu{display:flex;gap:4px;margin-left:auto;list-style:none;padding:0}
-.menu a{display:block;padding:8px 12px;border-radius:9px;text-decoration:none;color:var(--muted);font-size:14.5px;font-weight:500}
-.menu a:hover,.menu a.on{color:var(--ink);background:var(--panel)}
+/* Logo: round photo inside a spinning signal ring, online dot, terminal handle */
+.logo{display:flex;align-items:center;gap:11px;text-decoration:none;flex:none}
+.ava{position:relative;width:44px;height:44px;border-radius:50%;padding:2px;background:conic-gradient(from var(--a,0deg),var(--cyan),var(--emerald),transparent 55%,var(--cyan));animation:spin 5s linear infinite}
+.ava img{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover;border:2px solid var(--bg);animation:spinBack 5s linear infinite}
+@keyframes spinBack{to{transform:rotate(0)}}
+.ava .dot{position:absolute;right:0;bottom:1px;width:11px;height:11px;border-radius:50%;background:var(--emerald);border:2px solid var(--bg);box-shadow:0 0 8px var(--emerald);animation:blink 2s infinite}
+.lt{display:grid;line-height:1.1}
+.lt b{font:700 18px "Space Grotesk",sans-serif;color:var(--ink)}
+.lt small{font:500 11px "JetBrains Mono",monospace;color:var(--emerald)}
+.cur-blink{animation:blink 1s steps(1) infinite}
+.logo:hover .ava{box-shadow:0 0 18px var(--glow)}
+/* Menu: one glass rail with numbered items and a sliding glowing indicator */
+.menu{position:relative;display:flex;gap:2px;margin-left:auto;list-style:none;padding:5px;border-radius:14px;border:1px solid var(--line);background:color-mix(in srgb,var(--bg) 55%,transparent)}
+.menu li{position:relative;z-index:1}
+.menu a{display:flex;align-items:baseline;gap:5px;padding:8px 12px;border-radius:10px;text-decoration:none;color:var(--muted);font-size:14.5px;font-weight:500;transition:color .25s}
+.menu a em{font:600 10px "JetBrains Mono",monospace;font-style:normal;color:var(--cyan);opacity:.55;transition:opacity .25s,transform .25s}
+.menu a:hover,.menu a.on{color:var(--ink)}
+.menu a:hover em,.menu a.on em{opacity:1;transform:translateY(-2px)}
+.menu .mind{position:absolute;z-index:0;top:5px;left:5px;height:calc(100% - 10px);width:0;border-radius:10px;opacity:0;pointer-events:none;
+  background:linear-gradient(180deg,color-mix(in srgb,var(--cyan) 16%,transparent),color-mix(in srgb,var(--cyan) 4%,transparent));
+  border:1px solid color-mix(in srgb,var(--cyan) 45%,transparent);box-shadow:0 0 18px -6px var(--cyan),inset 0 0 12px -6px var(--cyan);
+  transition:left .4s cubic-bezier(.2,.8,.2,1),width .4s cubic-bezier(.2,.8,.2,1),opacity .3s}
+.menu .mind::after{content:"";position:absolute;left:22%;right:22%;bottom:-1px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--cyan),var(--emerald));box-shadow:0 0 10px var(--emerald)}
+.menu .mind::before{content:"";position:absolute;top:5px;right:6px;width:4px;height:4px;border-radius:50%;background:var(--emerald);box-shadow:0 0 6px var(--emerald)}
 .icon-btn{width:44px;height:44px;display:grid;place-items:center;border-radius:11px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
 .icon-btn svg{width:20px;height:20px}
 #burger{display:none}
 @media(max-width:900px){
   #burger{display:grid}
-  .menu{position:fixed;inset:66px 0 auto 0;flex-direction:column;padding:14px max(5vw,18px) 22px;background:var(--bg);border-bottom:1px solid var(--line);transform:translateY(-120%);transition:transform .3s;margin:0}
+  .menu{position:fixed;inset:66px 0 auto 0;flex-direction:column;padding:14px max(5vw,18px) 22px;background:var(--bg);border:0;border-bottom:1px solid var(--line);border-radius:0;transform:translateY(-120%);transition:transform .3s;margin:0}
   .menu.open{transform:none}
-  .menu a{padding:12px}
+  .menu .mind{display:none}
+  .menu a{padding:13px 12px;border-left:2px solid transparent;border-radius:0 10px 10px 0;font-size:16px}
+  .menu a::before{content:">";font:600 13px "JetBrains Mono",monospace;color:var(--emerald);opacity:0;margin-right:-2px;transition:opacity .2s}
+  .menu a.on,.menu a:hover{background:var(--panel);border-left-color:var(--cyan)}
+  .menu a.on::before,.menu a:hover::before{opacity:1}
   .nav .wrap>.icon-btn:first-of-type{margin-left:auto}
 }
 
@@ -566,15 +589,19 @@ body{background:var(--bg)}
 <!-- ================= NAVBAR ================= -->
 <header class="nav">
   <div class="wrap">
-    <a href="#top" class="logo"><b>AS</b> Sakib</a>
+    <a href="#top" class="logo" aria-label="Sakib — back to top">
+      <span class="ava"><img src="images/avatar.webp" alt="" width="40" height="40"><i class="dot"></i></span>
+      <span class="lt"><b>Sakib</b><small>sakib@eee:~$<span class="cur-blink">_</span></small></span>
+    </a>
     <ul class="menu" id="menu">
-      <li><a href="#about">About</a></li>
-      <li><a href="#skills">Skills</a></li>
-      <li><a href="#projects">Projects</a></li>
-      <li><a href="#certificates">Certificates</a></li>
-      <li><a href="#education">Education</a></li>
-      <li><a href="#vault">Vault</a></li>
-      <li><a href="#contact">Contact</a></li>
+      <li class="mind" id="mind" aria-hidden="true"></li>
+      <li><a href="#about"><em>01</em>About</a></li>
+      <li><a href="#skills"><em>02</em>Skills</a></li>
+      <li><a href="#projects"><em>03</em>Projects</a></li>
+      <li><a href="#certificates"><em>04</em>Certificates</a></li>
+      <li><a href="#education"><em>05</em>Education</a></li>
+      <li><a href="#vault"><em>06</em>Vault</a></li>
+      <li><a href="#contact"><em>07</em>Contact</a></li>
     </ul>
     <button class="icon-btn" id="themeBtn" aria-label="Toggle dark / light theme"></button>
     <button class="icon-btn" id="burger" aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
@@ -1270,7 +1297,13 @@ else{
 const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}}),{threshold:.12});
 const watchReveal=()=>document.querySelectorAll('.reveal:not(.in)').forEach(el=>io.observe(el));
 watchReveal();
-const navIO=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting)document.querySelectorAll('.menu a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+en.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
+const mind=$('#mind');
+const moveInd=a=>{if(!a){mind.style.opacity=0;return}mind.style.left=a.offsetLeft+a.parentElement.offsetLeft-a.offsetLeft+'px';mind.style.left=a.parentElement.offsetLeft+'px';mind.style.width=a.parentElement.offsetWidth+'px';mind.style.opacity=1};
+const activeA=()=>document.querySelector('.menu a.on');
+$('#menu').addEventListener('pointerover',e=>{const a=e.target.closest('a');if(a)moveInd(a)});
+$('#menu').addEventListener('pointerleave',()=>moveInd(activeA()));
+addEventListener('resize',()=>moveInd(activeA()));
+const navIO=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){document.querySelectorAll('.menu a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+en.target.id));if(!$('#menu').matches(':hover'))moveInd(activeA())}}),{rootMargin:'-45% 0px -50% 0px'});
 document.querySelectorAll('section[id]').forEach(s=>navIO.observe(s));
 
 /* ---------- Card spotlight + custom cursor ---------- */
