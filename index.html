@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Md Sheybul Alif Sakib — Portfolio</title>
+<meta name="description" content="Md Sheybul Alif Sakib — EEE undergraduate, cybersecurity practitioner and programmer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/*
+  VOICE   confident, technical, human — an engineer who also likes the night sky and a good book
+  IDEA    a live circuit board: every section is a "module" on a PCB, signal traces link them
+  PICTURE hero portrait in a glowing chip-socket frame over an interactive trace grid
+  COLOUR  obsidian + electric cyan (signal) + emerald (secure / online); light theme = bare FR-4 board
+  TYPE    Space Grotesk display, Inter body, JetBrains Mono for tags and terminal bits
+*/
+
+/* ========== 1. THEME TOKENS ========== */
+:root{
+  --bg:#070b10; --bg2:#0c131b; --panel:rgba(148,190,220,.06); --line:rgba(148,190,220,.14);
+  --ink:#e6edf3; --muted:#93a1ae; --cyan:#22d3ee; --emerald:#34d399; --glow:rgba(34,211,238,.35);
+  --shadow:0 20px 60px -20px rgba(0,0,0,.7);
+  color-scheme:dark;
+}
+:root[data-theme=light]{
+  --bg:#eef3f4; --bg2:#e3ebec; --panel:rgba(10,40,60,.045); --line:rgba(10,40,60,.13);
+  --ink:#0b1720; --muted:#4d5d69; --cyan:#0e8fa8; --emerald:#078a5c; --glow:rgba(14,143,168,.25);
+  --shadow:0 20px 50px -24px rgba(10,40,60,.35);
+  color-scheme:light;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;transition:background .4s,color .4s}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.08;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,4.2vw,46px);letter-spacing:-.02em}
+h3{font-size:19px}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+.wrap{max-width:1200px;margin:0 auto;padding:0 max(5vw,18px)}
+.band{padding:clamp(64px,9vw,120px) 0;position:relative}
+.sec-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px;margin-bottom:40px}
+.sec-head p{color:var(--muted);max-width:52ch;margin:0}
+.kicker{font:500 13px "JetBrains Mono",monospace;color:var(--cyan);display:block;margin-bottom:12px}
+.kicker::before{content:"> "}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:6px}
+
+/* ========== 2. BUTTONS / CHIPS ========== */
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:600 15px Inter,sans-serif;text-decoration:none;cursor:pointer;transition:transform .2s,border-color .2s,box-shadow .2s,background .2s}
+.btn:hover{transform:translateY(-2px);border-color:var(--cyan);box-shadow:0 0 0 4px var(--glow)}
+.btn.primary{background:linear-gradient(135deg,var(--cyan),var(--emerald));color:#04131a;border:0}
+.tag{display:inline-block;font:500 12.5px "JetBrains Mono",monospace;padding:4px 9px;border-radius:7px;border:1px solid var(--line);color:var(--muted);background:var(--panel)}
+
+/* ========== 3. GLASS CARD + SPOTLIGHT (follows cursor via --mx/--my) ========== */
+.card{position:relative;border:1px solid var(--line);border-radius:18px;background:var(--panel);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);overflow:hidden;transition:transform .25s,border-color .25s}
+.card::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(380px circle at var(--mx,50%) var(--my,50%),var(--glow),transparent 60%)}
+.card:hover::before{opacity:1}
+.card:hover{border-color:color-mix(in srgb,var(--cyan) 50%,var(--line))}
+
+/* ========== 4. NAVBAR ========== */
+.nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:color-mix(in srgb,var(--bg) 78%,transparent);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:18px;height:66px}
+.logo{font:700 18px "Space Grotesk",sans-serif;text-decoration:none;display:flex;align-items:center;gap:10px}
+.logo b{display:grid;place-items:center;width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,var(--cyan),var(--emerald));color:#04131a;font-size:14px}
+.menu{display:flex;gap:4px;margin-left:auto;list-style:none;padding:0}
+.menu a{display:block;padding:8px 12px;border-radius:9px;text-decoration:none;color:var(--muted);font-size:14.5px;font-weight:500}
+.menu a:hover,.menu a.on{color:var(--ink);background:var(--panel)}
+.icon-btn{width:44px;height:44px;display:grid;place-items:center;border-radius:11px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+.icon-btn svg{width:20px;height:20px}
+#burger{display:none}
+@media(max-width:900px){
+  #burger{display:grid}
+  .menu{position:fixed;inset:66px 0 auto 0;flex-direction:column;padding:14px max(5vw,18px) 22px;background:var(--bg);border-bottom:1px solid var(--line);transform:translateY(-120%);transition:transform .3s;margin:0}
+  .menu.open{transform:none}
+  .menu a{padding:12px}
+  .nav .wrap>.icon-btn:first-of-type{margin-left:auto}
+}
+
+/* ========== 5. HERO ========== */
+.hero{position:relative;min-height:calc(100svh - 66px);display:flex;align-items:center;overflow:hidden;padding:56px 0}
+#grid{position:absolute;inset:0;width:100%;height:100%}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(70% 60% at 75% 45%,transparent,var(--bg) 85%)}
+.hero .wrap{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(30px,5vw,70px);align-items:center;width:100%}
+.status{display:inline-flex;align-items:center;gap:9px;font:500 13px "JetBrains Mono",monospace;padding:6px 12px;border-radius:99px;border:1px solid var(--line);background:var(--panel);color:var(--muted)}
+.status i{width:8px;height:8px;border-radius:50%;background:var(--emerald);box-shadow:0 0 10px var(--emerald);animation:blink 2s infinite}
+@keyframes blink{50%{opacity:.35}}
+.hero h1{font-size:clamp(40px,6.4vw,78px);letter-spacing:-.035em;margin:22px 0 18px}
+.hero h1 span{display:block;background:linear-gradient(100deg,var(--cyan),var(--emerald));-webkit-background-clip:text;background-clip:text;color:transparent}
+.term{max-width:540px;border:1px solid var(--line);border-radius:14px;background:color-mix(in srgb,var(--bg) 70%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font:500 clamp(13.5px,1.5vw,16px) "JetBrains Mono",monospace;overflow:hidden;box-shadow:0 0 0 1px transparent,0 18px 40px -24px var(--glow)}
+.tbar{display:flex;gap:6px;align-items:center;padding:8px 12px;border-bottom:1px solid var(--line);font-size:12px;color:var(--muted)}
+.tbar i{width:10px;height:10px;border-radius:50%;background:#ff5f57}.tbar i:nth-child(2){background:#febc2e}.tbar i:nth-child(3){background:#28c840}
+.tbar span{margin-left:8px}
+.tbody{padding:10px 0 12px}
+.tl{padding:0 14px;min-height:1.8em;line-height:1.8;white-space:nowrap;overflow:hidden}
+.pr{color:var(--emerald)}
+.out{color:var(--cyan);font-weight:600;white-space:normal}
+@media(max-width:600px){.out{min-height:3.6em}}
+.out:not(:empty)::before{content:"→ ";color:var(--muted);font-weight:400}
+.caret{display:inline-block;width:9px;height:1.1em;vertical-align:-3px;background:var(--cyan);margin-left:2px;animation:blink 1s steps(1) infinite}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 28px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.socials{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.soc{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 14px;border-radius:11px;border:1px solid var(--line);background:var(--panel);text-decoration:none;font:600 13.5px "JetBrains Mono",monospace;color:var(--muted);transition:.2s}
+.soc:hover{color:var(--ink);border-color:var(--cyan)}
+.soc svg{width:17px;height:17px}
+
+/* chip-socket photo frame */
+.frame{position:relative;justify-self:center;width:min(100%,400px);aspect-ratio:4/5}
+.frame .ph{position:absolute;inset:0;border-radius:26px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow),0 0 0 1px var(--glow),0 0 70px -10px var(--glow)}
+.frame .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;transition:transform .6s}
+.frame:hover .ph img{transform:scale(1.04)}
+.frame::before{content:"";position:absolute;inset:-14px;border-radius:34px;padding:2px;background:conic-gradient(from var(--a,0deg),transparent 0 70%,var(--cyan),var(--emerald),transparent);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:spin 6s linear infinite}
+@property --a{syntax:"<angle>";inherits:false;initial-value:0deg}
+@keyframes spin{to{--a:360deg}}
+.pins{position:absolute;inset:-30px;pointer-events:none}
+.pins i{position:absolute;background:var(--line)}
+.label-chip{position:absolute;left:-18px;bottom:28px;z-index:3;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:color-mix(in srgb,var(--bg) 80%,transparent);backdrop-filter:blur(10px);font:500 12.5px "JetBrains Mono",monospace;color:var(--muted)}
+.label-chip b{display:block;color:var(--emerald);font-size:13.5px}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.frame{order:-1;width:min(78vw,330px)}.label-chip{left:6px}}
+
+/* ========== 6. ABOUT ========== */
+.about{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(30px,5vw,64px);align-items:center}
+.collage{position:relative;aspect-ratio:1/1.05}
+.collage figure{position:absolute;margin:0;border-radius:20px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow);cursor:zoom-in}
+.collage img{width:100%;height:100%;object-fit:cover}
+.collage figure:nth-child(1){inset:0 30% 12% 0}
+.collage figure:nth-child(2){inset:36% 0 0 44%;border:4px solid var(--bg)}
+.collage figcaption{position:absolute;left:10px;bottom:10px;font:500 12px "JetBrains Mono",monospace;padding:4px 8px;border-radius:7px;background:rgba(0,0,0,.55);color:#e6edf3}
+.about p{color:var(--muted);font-size:17px;max-width:62ch}
+.about p strong{color:var(--ink);font-weight:600}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:28px}
+.stats .card{padding:16px}
+.stats b{display:block;font:700 22px "Space Grotesk",sans-serif;color:var(--cyan)}
+.stats span{font-size:13.5px;color:var(--muted)}
+@media(max-width:860px){.about{grid-template-columns:1fr}.collage{max-width:460px}}
+@media(max-width:480px){.stats{grid-template-columns:1fr}}
+
+/* ========== 7. SKILLS — circuit board + IC-chip cards ========== */
+.skill-layout{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:24px;align-items:start}
+.board{position:sticky;top:88px;min-height:480px;padding:0;overflow:hidden;background:radial-gradient(circle,color-mix(in srgb,var(--cyan) 22%,transparent) 1px,transparent 1.6px) 0 0/22px 22px,var(--panel)}
+.board svg{position:absolute;inset:0;width:100%;height:100%}
+.board .trace{fill:none;stroke:var(--line);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;transition:stroke .3s}
+.board .pulse{fill:none;stroke:var(--cyan);stroke-width:3;stroke-linecap:round;stroke-dasharray:14 400;opacity:.35;animation:pulse 2.6s linear infinite;filter:drop-shadow(0 0 4px var(--cyan))}
+.board .via{fill:var(--bg2);stroke:var(--line);stroke-width:2}
+.board .on .trace{stroke:color-mix(in srgb,var(--cyan) 55%,transparent)}
+.board .on .pulse{opacity:1;stroke:var(--emerald);filter:drop-shadow(0 0 6px var(--emerald))}
+.board .on .via{stroke:var(--emerald)}
+@keyframes pulse{from{stroke-dashoffset:0}to{stroke-dashoffset:-414}}
+.core{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;width:128px;height:128px;border-radius:16px;border:1px solid color-mix(in srgb,var(--cyan) 50%,var(--line));background:linear-gradient(145deg,#0e1a24,#071017);color:#e6edf3;display:grid;place-content:center;text-align:center;gap:4px;cursor:pointer;box-shadow:0 0 0 6px color-mix(in srgb,var(--bg) 70%,transparent),0 0 40px -6px var(--glow);font:inherit}
+.core::before,.core::after{content:"";position:absolute;pointer-events:none}
+.core::before{inset:-12px 18px;background:repeating-linear-gradient(90deg,#8aa4b4 0 6px,transparent 6px 14px);-webkit-mask:linear-gradient(#000 0 0) top/100% 10px no-repeat,linear-gradient(#000 0 0) bottom/100% 10px no-repeat;mask:linear-gradient(#000 0 0) top/100% 10px no-repeat,linear-gradient(#000 0 0) bottom/100% 10px no-repeat;z-index:-1}
+.core::after{inset:18px -12px;background:repeating-linear-gradient(0deg,#8aa4b4 0 6px,transparent 6px 14px);-webkit-mask:linear-gradient(#000 0 0) left/10px 100% no-repeat,linear-gradient(#000 0 0) right/10px 100% no-repeat;mask:linear-gradient(#000 0 0) left/10px 100% no-repeat,linear-gradient(#000 0 0) right/10px 100% no-repeat;z-index:-1}
+.core b{font:700 17px "Space Grotesk",sans-serif}
+.core span{font:500 11px "JetBrains Mono",monospace;color:#8fb7c4}
+.core[aria-pressed=true]{border-color:var(--emerald)}
+.node{position:absolute;z-index:2;transform:translate(-50%,-50%);min-height:44px;display:flex;align-items:center;gap:9px;padding:9px 14px;border-radius:12px;border:1px solid var(--line);background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(8px);color:var(--ink);font:600 14px Inter,sans-serif;cursor:pointer;white-space:nowrap;transition:border-color .25s,box-shadow .25s,transform .25s}
+.node i{width:9px;height:9px;border-radius:50%;background:var(--muted);transition:.25s}
+.node small{font:500 11.5px "JetBrains Mono",monospace;color:var(--muted)}
+.node:hover{transform:translate(-50%,-50%) scale(1.05)}
+.node[aria-pressed=true]{border-color:var(--emerald);box-shadow:0 0 0 4px color-mix(in srgb,var(--emerald) 18%,transparent),0 0 24px -4px var(--emerald)}
+.node[aria-pressed=true] i{background:var(--emerald);box-shadow:0 0 10px var(--emerald)}
+.board-hint{position:absolute;left:16px;bottom:12px;z-index:2;font:500 12px "JetBrains Mono",monospace;color:var(--muted)}
+.board-hint b{color:var(--cyan);font-weight:600}
+.skills{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:14px}
+.skill{padding:18px 20px 18px 26px;display:flex;flex-direction:column;gap:10px}
+.skill.hide{display:none}
+.skill.pop{animation:pop .45s ease both}
+@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.98)}}
+.skill .pins{position:absolute;left:0;top:16px;bottom:16px;width:6px;background:repeating-linear-gradient(to bottom,color-mix(in srgb,var(--cyan) 45%,transparent) 0 5px,transparent 5px 12px);border-radius:0 3px 3px 0}
+.skill .hd{display:flex;justify-content:space-between;align-items:center;gap:8px;font:600 11.5px "JetBrains Mono",monospace;color:var(--muted)}
+.skill .led{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.skill .led::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;box-shadow:0 0 8px currentColor}
+.led.active{color:var(--emerald)}.led.active::before{animation:blink 1.6s infinite}
+.led.practical{color:var(--cyan)}.led.hobby{color:#a78bfa}.led.base{color:#fbbf24}
+.skill .ttl{display:flex;align-items:center;gap:12px}
+.skill .ico{flex:none;width:40px;height:40px;border-radius:11px;display:grid;place-items:center;background:color-mix(in srgb,var(--cyan) 14%,transparent);color:var(--cyan)}
+.skill .ico svg{width:21px;height:21px}
+.skill p{margin:0;color:var(--muted);font-size:14.5px}
+.skill .proof{font:500 12px "JetBrains Mono",monospace;color:var(--muted);border-top:1px dashed var(--line);padding-top:9px}
+.skill .proof b{color:var(--emerald);font-weight:600}
+.skill.focus{border-color:color-mix(in srgb,var(--emerald) 45%,var(--line))}
+.skill.focus .ico{background:color-mix(in srgb,var(--emerald) 16%,transparent);color:var(--emerald)}
+.skill.focus .pins{background:repeating-linear-gradient(to bottom,color-mix(in srgb,var(--emerald) 60%,transparent) 0 5px,transparent 5px 12px)}
+@media(max-width:900px){.skill-layout{grid-template-columns:1fr}.board{position:relative;top:0;min-height:360px}}
+@media(max-width:480px){.core{width:104px;height:104px}.core b{font-size:15px}.node{padding:8px 10px;font-size:13px}.node small{display:none}}
+
+/* ========== 8. PROJECTS ========== */
+.projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:16px}
+.proj{padding:26px;display:flex;flex-direction:column;gap:14px}
+.proj .top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.proj .type{font:600 12.5px "JetBrains Mono",monospace;color:var(--cyan)}
+.proj dl{margin:0;display:grid;gap:8px;font-size:14.5px}
+.proj dt{font:600 12px "JetBrains Mono",monospace;color:var(--emerald)}
+.proj dd{margin:0;color:var(--muted)}
+.proj .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+.proj .links{display:flex;gap:10px}
+.proj .links a{font:600 13.5px Inter,sans-serif;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--cyan);padding:6px 0}
+.proj.feat{grid-column:1/-1;border-color:color-mix(in srgb,var(--emerald) 50%,var(--line));background:linear-gradient(135deg,color-mix(in srgb,var(--emerald) 8%,transparent),transparent 60%),var(--panel)}
+.proj.feat h3{font-size:clamp(22px,2.6vw,30px)}
+.proj.feat dl{grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px 28px}
+.proj .ptitle{text-decoration:none}.proj .ptitle:hover{color:var(--cyan)}
+.proj .links a:first-child{}
+.proj.feat .links a{font-size:15px}
+.pill{align-self:flex-start;font:600 11.5px "JetBrains Mono",monospace;padding:4px 9px;border-radius:7px;color:var(--emerald);border:1px solid color-mix(in srgb,var(--emerald) 45%,transparent);white-space:nowrap}
+.note{font-size:13.5px;color:var(--muted);margin-top:18px}
+
+/* ========== 9. CERTIFICATES ========== */
+.certs{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.cert{display:flex;flex-direction:column}
+.cert .thumb{display:block;width:100%;padding:0;border:0;cursor:zoom-in;aspect-ratio:1.414/1;overflow:hidden;border-bottom:1px solid var(--line);background:#f3f5f7}
+.cert .thumb img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .5s}
+.cert h3{font-size:17px}
+.cert .verify{display:inline-block;margin-top:10px;font:600 13.5px Inter,sans-serif;color:var(--cyan);text-decoration:none;padding:4px 0}
+.cert .verify:hover{text-decoration:underline}
+.cert:hover .thumb img{transform:scale(1.05)}
+.cert .meta{padding:16px 18px}
+.cert .meta span{display:block;font:500 13px "JetBrains Mono",monospace;color:var(--muted);margin-top:4px}
+
+/* ========== 10. EDUCATION TIMELINE ========== */
+.timeline{position:relative;max-width:820px;margin:0 auto;padding-left:44px}
+.timeline::before{content:"";position:absolute;left:15px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--line),var(--cyan),var(--emerald))}
+.step{position:relative;margin-bottom:18px;padding:22px 24px}
+.step::before{content:"";position:absolute;left:-36px;top:28px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:2px solid var(--cyan)}
+.step.now::before{background:var(--emerald);border-color:var(--emerald);box-shadow:0 0 0 6px color-mix(in srgb,var(--emerald) 22%,transparent)}
+.step .lvl{font:600 12.5px "JetBrains Mono",monospace;color:var(--cyan)}
+.step h3{margin:6px 0 4px;font-size:21px}
+.step p{margin:0;color:var(--muted)}
+.step .now-badge{float:right;font:600 12px "JetBrains Mono",monospace;color:var(--emerald)}
+
+/* ========== 11. OFF-DUTY STRIP ========== */
+/* Offline-mode reel: scan-line reveal slideshow */
+.reel{display:grid;gap:14px}
+.stage{position:relative;aspect-ratio:16/9;border-radius:22px;overflow:hidden;border:1px solid var(--line);background:#05080c;box-shadow:var(--shadow);cursor:zoom-in;touch-action:pan-y;outline:none}
+.stage:focus-visible{box-shadow:0 0 0 3px var(--cyan)}
+.slide{position:absolute;inset:0;opacity:0;clip-path:inset(0 0 0 100%);transition:clip-path 1s cubic-bezier(.7,0,.2,1),opacity 0s 1s}
+.slide.on{opacity:1;clip-path:inset(0);transition:clip-path 1s cubic-bezier(.7,0,.2,1);z-index:2}
+.slide.prev{opacity:1;clip-path:inset(0);z-index:1}
+.slide .bg{position:absolute;inset:-40px;width:calc(100% + 80px);height:calc(100% + 80px);object-fit:cover;filter:blur(28px) brightness(.45) saturate(1.2)}
+.slide .fg{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.slide.on .fg{animation:kb 7s ease-out forwards}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.06)}}
+.scan{position:absolute;top:0;bottom:0;width:2px;left:100%;z-index:3;background:var(--cyan);box-shadow:0 0 18px 4px var(--glow),0 0 40px 8px var(--glow);opacity:0;pointer-events:none}
+.stage.scanning .scan{animation:sweep 1s cubic-bezier(.7,0,.2,1)}
+@keyframes sweep{0%{left:100%;opacity:1}90%{opacity:1}100%{left:0;opacity:0}}
+.hud{position:absolute;left:0;right:0;bottom:0;z-index:4;display:flex;justify-content:space-between;align-items:end;gap:12px;padding:40px 18px 18px;background:linear-gradient(transparent,rgba(0,0,0,.75));color:#e6edf3;pointer-events:none}
+.hud .cap{flex:1;font:500 14px "JetBrains Mono",monospace}
+.hud .cap b{color:#34d399;font-weight:600}
+.hud .cnt{flex:none;font:600 13px "JetBrains Mono",monospace;color:#9fb3c2;white-space:nowrap}
+.rb{position:absolute;z-index:5;width:46px;height:46px;border-radius:12px;border:1px solid rgba(255,255,255,.22);background:rgba(5,10,15,.55);backdrop-filter:blur(6px);color:#fff;font-size:20px;cursor:pointer;display:grid;place-items:center}
+.rb:hover{border-color:#22d3ee}
+.rb.pv{left:14px;top:50%;transform:translateY(-50%)}.rb.nx{right:14px;top:50%;transform:translateY(-50%)}
+.rb.pp{right:14px;top:14px;font-size:14px}
+.prog{position:absolute;left:0;right:0;top:0;height:3px;z-index:5;background:rgba(255,255,255,.08)}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--emerald))}
+.thumbs{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 10px;scrollbar-width:thin}
+.thumbs button{flex:none;scroll-snap-align:center;width:96px;height:64px;padding:0;border-radius:10px;overflow:hidden;border:2px solid transparent;background:var(--bg2);cursor:pointer;opacity:.55;transition:opacity .2s,border-color .2s,transform .2s}
+.thumbs button:hover{opacity:.9}
+.thumbs button[aria-current=true]{opacity:1;border-color:var(--cyan);transform:translateY(-2px)}
+.thumbs img{width:100%;height:100%;object-fit:cover}
+@media(max-width:600px){.stage{aspect-ratio:4/5}.rb.pv,.rb.nx{width:40px;height:40px}.hud .cap{font-size:12.5px}.thumbs button{width:72px;height:52px}}
+
+/* ========== 12. CONTACT ========== */
+.contact{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:20px}
+.links-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:20px}
+.lk{display:flex;align-items:center;gap:12px;padding:16px;text-decoration:none}
+.lk svg{width:22px;height:22px;color:var(--cyan);flex:none}
+.lk b{display:block;font-size:15px}
+.lk span{font:500 12px "JetBrains Mono",monospace;color:var(--muted);overflow-wrap:anywhere}
+.email{display:flex;align-items:center;gap:10px;padding:14px 16px;margin-top:12px}
+.email code{flex:1;font:500 15px "JetBrains Mono",monospace;overflow-wrap:anywhere}
+form.card{padding:26px;display:grid;gap:14px}
+label{font:600 13.5px Inter,sans-serif;display:grid;gap:6px}
+input,textarea{font:16px Inter,sans-serif;color:var(--ink);background:var(--bg2);border:1px solid var(--line);border-radius:11px;padding:12px 14px;width:100%}
+input:focus,textarea:focus{outline:none;border-color:var(--cyan);box-shadow:0 0 0 4px var(--glow)}
+textarea{min-height:130px;resize:vertical}
+.form-msg{font-size:14px;color:var(--emerald);min-height:1.3em;margin:0}
+@media(max-width:860px){.contact{grid-template-columns:1fr}}
+@media(max-width:420px){.links-grid{grid-template-columns:1fr}}
+
+footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+
+
+/* ========== HERO EXTRAS: boot screen, ID scan HUD, floating chips, glitch name ========== */
+.boot{position:fixed;inset:0;z-index:300;background:#05080c;display:grid;place-items:center;padding:24px;transition:clip-path .7s cubic-bezier(.7,0,.2,1);clip-path:inset(0 0 0 0)}
+.boot.done{clip-path:inset(0 0 100% 0)}
+.boot pre{margin:0;font:500 clamp(13px,1.6vw,16px)/1.9 "JetBrains Mono",monospace;color:#93a1ae;white-space:pre-wrap;max-width:560px;width:100%}
+.boot pre b{color:#34d399}.boot pre em{font-style:normal;color:#22d3ee;font-weight:600}
+.boot .skip{position:absolute;bottom:22px;right:22px;font:500 12px "JetBrains Mono",monospace;color:#5d6b77}
+.boot .bar{display:block;height:3px;margin-top:14px;background:rgba(255,255,255,.08);border-radius:3px;overflow:hidden}
+.boot .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#22d3ee,#34d399);transition:width 1.2s ease}
+
+.frame{perspective:900px}
+.tilt{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .25s ease-out}
+.hud-c{position:absolute;width:34px;height:34px;border:2px solid var(--cyan);z-index:3;filter:drop-shadow(0 0 6px var(--glow));pointer-events:none}
+.hud-c.tl{top:12px;left:12px;border-right:0;border-bottom:0;border-top-left-radius:10px}
+.hud-c.tr{top:12px;right:12px;border-left:0;border-bottom:0;border-top-right-radius:10px}
+.hud-c.bl{bottom:12px;left:12px;border-right:0;border-top:0;border-bottom-left-radius:10px}
+.hud-c.br{bottom:12px;right:12px;border-left:0;border-top:0;border-bottom-right-radius:10px}
+.scanline{position:absolute;left:0;right:0;top:0;height:90px;z-index:2;pointer-events:none;border-radius:26px;background:linear-gradient(transparent,rgba(34,211,238,.18) 70%,rgba(34,211,238,.85) 98%,transparent);mix-blend-mode:screen;animation:scanY 3.6s cubic-bezier(.5,0,.5,1) infinite}
+@keyframes scanY{0%{transform:translateY(-90px);opacity:0}8%{opacity:1}85%{opacity:1}100%{transform:translateY(calc(min(100vw,400px)*1.25));opacity:0}}
+.ph::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.08) 0 2px,transparent 2px 4px);pointer-events:none}
+.id-tag{position:absolute;top:22px;left:56px;z-index:3;font:600 11.5px "JetBrains Mono",monospace;color:#e6edf3;background:rgba(5,10,15,.6);border:1px solid rgba(34,211,238,.4);padding:3px 8px;border-radius:6px;backdrop-filter:blur(4px)}
+.label-chip b.ok{color:var(--emerald)}.label-chip b.wait{color:#fbbf24}
+.chip{position:absolute;z-index:4;display:flex;align-items:center;gap:7px;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font:600 12.5px "JetBrains Mono",monospace;color:var(--ink);box-shadow:var(--shadow);animation:float 6s ease-in-out infinite;transform:translateZ(40px)}
+.chip i{width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 8px var(--cyan)}
+.chip.c1{top:9%;right:-34px}.chip.c2{top:44%;left:-46px;animation-delay:-2s}.chip.c3{bottom:16%;right:-28px;animation-delay:-4s}.chip.c4{top:-18px;left:30%;animation-delay:-1s}
+.chip.c2 i,.chip.c4 i{background:var(--emerald);box-shadow:0 0 8px var(--emerald)}
+@keyframes float{50%{translate:0 -10px}}
+@media(max-width:860px){.chip.c1{right:-8px}.chip.c2{left:-10px}.chip.c3{right:-6px}.chip.c4{display:none}}
+.glitch{position:relative;display:inline-block}
+.glitch::before,.glitch::after{content:attr(data-t);position:absolute;left:0;top:0;width:100%;-webkit-text-fill-color:currentColor;background:none;opacity:0;pointer-events:none}
+.glitch::before{color:#ff2bd6;animation:gl1 5s infinite steps(1)}
+.glitch::after{color:#22d3ee;animation:gl2 5s infinite steps(1)}
+@keyframes gl1{0%,91%,100%{opacity:0;transform:none}92%{opacity:.85;transform:translate(-4px,1px);clip-path:inset(10% 0 55% 0)}94%{opacity:.85;transform:translate(3px,-2px);clip-path:inset(60% 0 8% 0)}96%{opacity:.85;transform:translate(-2px,0);clip-path:inset(30% 0 40% 0)}}
+@keyframes gl2{0%,91%,100%{opacity:0;transform:none}92%{opacity:.85;transform:translate(4px,-1px);clip-path:inset(50% 0 20% 0)}95%{opacity:.85;transform:translate(-3px,2px);clip-path:inset(5% 0 70% 0)}97%{opacity:.85;transform:translate(2px,0);clip-path:inset(75% 0 2% 0)}}
+@media(prefers-reduced-motion:reduce){.boot{display:none}.scanline{display:none}}
+
+
+/* Hero left panel — mirrors the photo frame: glass, animated ring, HUD corners, spotlight */
+.intro{position:relative;padding:clamp(24px,3.2vw,40px);border-radius:26px;border:1px solid var(--line);background:color-mix(in srgb,var(--bg) 62%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:var(--shadow),0 0 70px -30px var(--glow)}
+.intro::before{content:"";position:absolute;inset:-1px;border-radius:27px;padding:1.5px;pointer-events:none;background:conic-gradient(from var(--a,0deg),transparent 0 65%,var(--emerald),var(--cyan),transparent);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:spin 7s linear infinite reverse}
+.intro::after{content:"";position:absolute;inset:0;border-radius:26px;pointer-events:none;opacity:0;transition:opacity .4s;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),var(--glow),transparent 60%)}
+.intro:hover::after{opacity:.55}
+.intro>*{position:relative;z-index:1}
+.intro .hud-c{position:absolute;z-index:2;width:26px;height:26px}
+.intro .hud-c.tl{top:10px;left:10px}.intro .hud-c.tr{top:10px;right:10px}.intro .hud-c.bl{bottom:10px;left:10px}.intro .hud-c.br{bottom:10px;right:10px}
+.intro-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+.clock{font-size:12.5px;color:var(--muted);padding:6px 10px;border-radius:99px;border:1px solid var(--line);background:var(--panel);white-space:nowrap}
+.clock b{color:var(--cyan);font-weight:600}
+.intro h1{margin-top:20px;font-size:clamp(40px,5.6vw,70px)}
+.intro .socials{gap:8px;margin-top:24px}.intro .soc{padding:0 12px}
+.intro .badges{margin:18px 0 24px}
+
+/* ========== 13. LIGHTBOX ========== */
+.lb{position:fixed;inset:0;z-index:100;display:none;place-items:center;background:rgba(3,6,10,.92);backdrop-filter:blur(6px);padding:60px 16px}
+.lb.open{display:grid}
+.lb img{max-width:min(1100px,100%);max-height:78vh;border-radius:12px;box-shadow:0 30px 80px rgba(0,0,0,.6);animation:zoom .3s}
+@keyframes zoom{from{transform:scale(.94);opacity:0}}
+.lb p{color:#cfd8e0;text-align:center;margin:14px 0 0;font:500 14px "JetBrains Mono",monospace}
+.lb button{position:absolute;width:48px;height:48px;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:#fff;font-size:22px;cursor:pointer}
+.lb .x{top:14px;right:14px}.lb .pv{left:14px;top:50%}.lb .nx{right:14px;top:50%}
+
+/* ========== 14. CUSTOM CURSOR (fine pointers only) + REVEAL ========== */
+.cur{position:fixed;left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;border:1.5px solid var(--cyan);border-radius:50%;pointer-events:none;z-index:200;transition:width .2s,height .2s,margin .2s,background .2s,opacity .3s;display:none;opacity:0}
+.cur.on{opacity:1}
+.cur.big{width:56px;height:56px;margin:-28px 0 0 -28px;background:var(--glow)}
+@media(pointer:fine){.cur{display:block}}
+.js .reveal{opacity:0;transform:translateY(26px);transition:opacity .8s,transform .8s}
+.js .reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.js .reveal{opacity:1;transform:none}html{scroll-behavior:auto}.cur{display:none!important}}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js');try{const t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<div class="cur" id="cur"></div>
+<div class="boot" id="boot" aria-hidden="true"><div><pre id="bootTxt"></pre><span class="bar"><i id="bootBar"></i></span></div><span class="skip">click or press any key to skip</span></div>
+<script>setTimeout(function(){var b=document.getElementById("boot");if(b)b.remove()},4000)</script>
+
+<!-- ================= NAVBAR ================= -->
+<header class="nav">
+  <div class="wrap">
+    <a href="#top" class="logo"><b>AS</b> Sakib</a>
+    <ul class="menu" id="menu">
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#certificates">Certificates</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button class="icon-btn" id="themeBtn" aria-label="Toggle dark / light theme"></button>
+    <button class="icon-btn" id="burger" aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+</header>
+
+<main id="top">
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <canvas id="grid" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="intro" id="intro">
+      <span class="hud-c tl"></span><span class="hud-c tr"></span><span class="hud-c bl"></span><span class="hud-c br"></span>
+      <div class="intro-bar"><span class="status"><i></i>Building cybersecurity skills</span><span class="clock mono" id="clock" aria-label="Local time in Dhaka"></span></div>
+      <h1>Md Sheybul<span><span class="glitch" data-t="Alif Sakib">Alif Sakib</span></span></h1>
+      <p class="sr">EEE undergraduate, cybersecurity practitioner, ethical hacker in training, Python and C programmer, Linux enthusiast and web builder.</p>
+      <div class="term" aria-hidden="true">
+        <div class="tbar"><i></i><i></i><i></i><span>sakib@eee: ~</span></div>
+        <div class="tbody">
+          <div class="tl"><span class="pr">sakib@eee:~$</span> <span id="tcmd"></span><span class="caret"></span></div>
+          <div class="tl out" id="tout"></div>
+        </div>
+      </div>
+      <div class="badges"><span class="tag">EEE</span><span class="tag">Cybersecurity</span><span class="tag">Programmer</span><span class="tag">Linux</span></div>
+      <div class="cta">
+        <a class="btn primary" href="#projects">Explore work</a>
+        <a class="btn" href="#certificates">View certificates</a>
+        <a class="btn" href="#contact">Connect</a>
+      </div>
+      <div class="socials" data-socials></div>
+    </div>
+    <div class="frame">
+      <!-- PHOTO MAP: hero portrait = sakib1.jpg (cyan shirt). Image files live in the images/ folder. -->
+      <div class="tilt" id="tilt">
+        <div class="ph"><img src="images/hero.webp" alt="Md Sheybul Alif Sakib in a cyan shirt" width="760" height="950"></div>
+        <div class="scanline"></div>
+        <span class="hud-c tl"></span><span class="hud-c tr"></span><span class="hud-c bl"></span><span class="hud-c br"></span>
+        <span class="id-tag">ID: SAKIB_01 · EEE</span>
+        <span class="chip c1"><i></i>Linux</span>
+        <span class="chip c2"><i></i>Network Security</span>
+        <span class="chip c3"><i></i>Python · C</span>
+        <span class="chip c4"><i></i>&lt;/&gt; Web</span>
+        <div class="label-chip" id="idStatus">biometric scan<b class="wait">◌ verifying identity…</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section class="band" id="about">
+  <div class="wrap about">
+    <div class="collage reveal">
+      <!-- PHOTO MAP: campus = sakib3.jpg, books = sakib5.jpg -->
+      <figure data-lb="campus" data-cap="On campus"><img src="images/campus.webp" alt="Sakib standing at a university gate with a backpack" loading="lazy"><figcaption>~/campus</figcaption></figure>
+      <figure data-lb="books" data-cap="At the book fair"><img src="images/books.webp" alt="Sakib holding a book at a book fair" loading="lazy"><figcaption>~/reading</figcaption></figure>
+    </div>
+    <div class="reveal">
+      <span class="kicker">about_me</span>
+      <h2>From circuits to code to securing systems.</h2>
+      <p>I'm <strong>Md Sheybul Alif Sakib</strong>, an <strong>Electrical &amp; Electronic Engineering</strong> undergraduate at Sonargaon University. EEE taught me to think in systems — how signals move, where they break, and how every component depends on the next.</p>
+      <p>That same curiosity pulled me into <strong>programming</strong>. What started as a hobby with C and Python grew into building for the web with JavaScript, HTML, CSS and Bootstrap.</p>
+      <p>Today my main focus is <strong>cybersecurity</strong>: network security, ethical hacking practice and Linux system analysis. I learn by doing — lab by lab, tool by tool — and I enjoy understanding systems well enough to protect them.</p>
+      <div class="stats">
+        <div class="card"><b>EEE</b><span>B.Sc. in progress</span></div>
+        <div class="card"><b>Security</b><span>Active focus area</span></div>
+        <div class="card"><b>6</b><span>Certifications earned</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SKILLS ================= -->
+<section class="band" id="skills" style="background:var(--bg2)">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><span class="kicker">skills --list</span><h2>Skills &amp; tech stack</h2></div>
+      <p>Wired like a circuit board: pick a module to route the signal, or tap the core to show everything.</p>
+    </div>
+    <div class="skill-layout">
+      <div class="card board reveal" id="board" role="group" aria-label="Filter skills by category">
+        <svg id="boardSvg" aria-hidden="true"></svg>
+        <button type="button" class="core" data-f="all" aria-pressed="true"><b>SAKIB.core</b><span>all modules</span></button>
+        <div id="nodes"></div>
+        <span class="board-hint" id="boardHint"></span>
+      </div>
+      <div class="skills" id="skillGrid"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PROJECTS ================= -->
+<section class="band" id="projects">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><span class="kicker">ls ./projects</span><h2>Projects &amp; lab work</h2></div>
+      <p>Hands-on labs, scripts and web builds. Each card links to code or a write-up.</p>
+    </div>
+    <div class="projects" id="projGrid"></div>
+    
+  </div>
+</section>
+
+<!-- ================= CERTIFICATES ================= -->
+<section class="band" id="certificates" style="background:var(--bg2)">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><span class="kicker">cat certs/*</span><h2>Certifications &amp; achievements</h2></div>
+      <p>Click any certificate to open it full screen. Use ← → to browse.</p>
+    </div>
+    <div class="certs" id="certGrid"></div>
+  </div>
+</section>
+
+<!-- ================= EDUCATION ================= -->
+<section class="band" id="education">
+  <div class="wrap">
+    <div class="sec-head reveal" style="justify-content:center;text-align:center">
+      <div><span class="kicker">git log --education</span><h2>Education journey</h2></div>
+    </div>
+    <div class="timeline">
+      <div class="step card reveal"><div class="lvl">Primary</div><h3>Good Morning Kindergarten</h3><p>Where it all began — first classrooms, first curiosity.</p></div>
+      <div class="step card reveal"><div class="lvl">Secondary (SSC)</div><h3>Nilphamari Govt. High School</h3><p>Built a strong base in science and mathematics.</p></div>
+      <div class="step card reveal"><div class="lvl">Higher Secondary (HSC)</div><h3>Carmichael College, Rangpur</h3><p>Science stream that set the path toward engineering.</p></div>
+      <div class="step card now reveal"><span class="now-badge">● current</span><div class="lvl">B.Sc. in Electrical &amp; Electronic Engineering</div><h3>Sonargaon University</h3><p>Circuits, signals and systems — alongside self-driven work in cybersecurity and programming.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= OFFLINE MODE: photo reel (edit the REEL list in the script) ================= -->
+<section class="band" id="offline" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head reveal"><div><span class="kicker">offline_mode</span><h2>Away from the keyboard</h2></div><p>Metro nights, book fairs, pool days, rides and family time — memories, one at a time.</p></div>
+    <div class="reel reveal">
+      <div class="stage" id="stage" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Personal photo slideshow. Use left and right arrow keys.">
+        <div id="slides"></div>
+        <div class="scan"></div>
+        <div class="prog"><i id="reelBar"></i></div>
+        <div class="hud"><span class="cap" id="reelCap"></span><span class="cnt" id="reelCnt"></span></div>
+        <button class="rb pv" id="reelPrev" type="button" aria-label="Previous photo">‹</button>
+        <button class="rb nx" id="reelNext" type="button" aria-label="Next photo">›</button>
+        <button class="rb pp" id="reelPlay" type="button" aria-label="Pause slideshow">❚❚</button>
+      </div>
+      <div class="thumbs" id="thumbs" aria-label="Choose a photo"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section class="band" id="contact" style="background:var(--bg2)">
+  <div class="wrap">
+    <div class="sec-head reveal"><div><span class="kicker">ssh sakib@contact</span><h2>Let's connect</h2></div><p>Open to internships, lab collaborations, CTF teams and web projects.</p></div>
+    <div class="contact">
+      <div class="reveal">
+        <div class="card email"><code id="emailTxt"></code><button class="btn" id="copyBtn" type="button">Copy</button></div>
+        <div class="links-grid" id="linkCards"></div>
+      </div>
+      <form class="card reveal" id="form" novalidate>
+        <label>Your name<input id="fName" name="name" required autocomplete="name"></label>
+        <label>Your email<input id="fEmail" name="email" type="email" required autocomplete="email"></label>
+        <label>Message<textarea id="fMsg" name="message" required></textarea></label>
+        <button class="btn primary" type="submit">Send message</button>
+        <p class="form-msg" id="formMsg" role="status"></p>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><span>© <span id="yr"></span> Md Sheybul Alif Sakib</span><span class="mono">built with HTML · CSS · JS</span></div></footer>
+
+<!-- ================= LIGHTBOX ================= -->
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Image preview">
+  <button class="x" id="lbX" aria-label="Close">✕</button>
+  <button class="pv" id="lbP" aria-label="Previous">‹</button>
+  <div><img id="lbImg" alt=""><p id="lbCap"></p></div>
+  <button class="nx" id="lbN" aria-label="Next">›</button>
+</div>
+
+<script>
+{
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* =====================================================================
+   EDIT YOUR CONTENT HERE
+   ===================================================================== */
+
+// Your email and profile links — replace the "#" with your real URLs.
+const EMAIL = 'codebreaker362@gmail.com';
+const SOCIALS = [
+  { name:'GitHub',    handle:'github.com/codersakib1',      url:'https://github.com/codersakib1', icon:'code' },
+  { name:'LinkedIn',  handle:'linkedin.com/in/your-name',   url:'#', icon:'user' },
+  { name:'TryHackMe', handle:'tryhackme.com/p/codebreaker20', url:'https://tryhackme.com/p/codebreaker20', icon:'shield' },
+  { name:'Facebook',  handle:'facebook.com/your-name',      url:'#', icon:'globe' },
+];
+
+// Skills: cat = cyber | prog | web | eee ; focus:true marks your active focus area
+const SKILLS = [
+  { n:'Network Security', cat:'cyber', focus:true, proof:'Cisco Networking Basics · OPSWAT ICIP', d:'Traffic analysis, ports & services, firewalls and secure network design.', i:'shield' },
+  { n:'Ethical Hacking', cat:'cyber', focus:true, proof:'Udemy Ethical Hacking Mastery · TryHackMe', d:'Hands-on security practice in legal labs: recon, enumeration, exploitation basics.', i:'target' },
+  { n:'Linux & System Analysis', cat:'cyber', focus:true, proof:'TryHackMe labs', d:'Command line, permissions, processes, logs and system hardening.', i:'term' },
+  { n:'Python', cat:'prog', d:'Automation, scripting and small security tools.', i:'code' },
+  { n:'C', cat:'prog', d:'Fundamentals, memory and low-level problem solving.', i:'chip' },
+  { n:'JavaScript', cat:'web', d:'Interactive pages and DOM scripting.', i:'code' },
+  { n:'HTML5 & CSS3', cat:'web', d:'Semantic, responsive layouts and modern CSS.', i:'layout' },
+  { n:'Bootstrap', cat:'web', d:'Rapid, responsive UI building.', i:'layout' },
+  { n:'EEE Fundamentals', cat:'eee', d:'Electrical & electronic engineering core coursework.', i:'bolt' },
+  { n:'Circuit & System Analysis', cat:'eee', d:'Analysing circuits, signals and how systems behave.', i:'chip' },
+];
+const CATS = { all:'All', cyber:'Cybersecurity', prog:'Programming', web:'Web', eee:'EEE' };
+// Board position of each module (percent of board width / height) and its status light
+const NODES = { cyber:{x:24,y:18}, prog:{x:76,y:18}, web:{x:76,y:84}, eee:{x:24,y:84} };
+const LEVEL = { cyber:['active','active focus'], prog:['practical','practical'], web:['hobby','hobby · practical'], eee:['base','foundation'] };
+const PART = { cyber:'SEC', prog:'PRG', web:'WEB', eee:'EEE' };
+
+// Projects — example entries, replace with your own
+const PROJECTS = [
+  { t:'MediCare Express', type:'Web app · React', feat:true,
+    p:'Ordering medicine online in Bangladesh needs fast search, clear prescription rules and local payment options.',
+    s:'A mobile-first online pharmacy prototype: live search by brand or generic name, category filters, OTC / prescription badges, medicine detail view, prescription upload, and a slide-over cart with COD, bKash, Nagad and Rocket checkout.',
+    tags:['React','Tailwind CSS','Vite','Lucide'], code:'https://github.com/codersakib1/medicare-express', demo:'https://codersakib1.github.io/medicare-express/' },
+  { t:'Network Recon Lab', type:'Cybersecurity lab · Python',
+    p:'Learning how attackers map a network is the first step to defending one.',
+    s:'A VirtualBox home-lab guide (host discovery, service and OS detection) plus nmap_report.py, which turns Nmap XML into a Markdown report with defender’s notes for risky services.',
+    tags:['Nmap','Python','Linux','Networking'], code:'https://github.com/codersakib1/network-recon-lab', demo:'' },
+  { t:'Auth Log Analyzer', type:'Python script · Blue team',
+    p:'Spotting brute-force attempts in long Linux auth logs is slow by hand.',
+    s:'Parses SSH events in auth.log, ranks attacking IPs and targeted users, flags bursts of failures in a time window, and highlights logins that succeeded after failures.',
+    tags:['Python','Linux','Log analysis'], code:'https://github.com/codersakib1/auth-log-analyzer', demo:'' },
+  { t:'Circuit Calculator CLI', type:'C program · EEE',
+    p:'Repeating Ohm’s-law, divider and RC maths for every lab report.',
+    s:'A C command-line tool with SI-prefix input (4.7k, 10u) for Ohm’s law, series/parallel, voltage divider, LED resistor and RC time constant, plus an interactive menu.',
+    tags:['C','EEE','CLI'], code:'https://github.com/codersakib1/circuit-calculator-c', demo:'' },
+  { t:'Personal Portfolio', type:'Web project',
+    p:'Needed one place to show skills, work and certificates.',
+    s:'This single-file responsive site: boot screen, live terminal, circuit-board skill filter, certificate lightbox, photo reel and dark/light theme.',
+    tags:['HTML','CSS','JavaScript'], code:'https://github.com/codersakib1/portfolio', demo:'https://codersakib1.github.io/portfolio/' },
+];
+
+// Certificates — set img to your file path (e.g. 'images/cert-1.jpg') or a data URI.
+// Leave img empty to show a placeholder.
+// verify: optional link to the issuer's verification page.
+const CERTIFICATES = [
+  { title:'Introduction to Critical Infrastructure Protection (ICIP)', issuer:'OPSWAT Academy', date:'Aug 2026', img:'images/opswat_cip.webp', verify:'https://learn.opswatacademy.com/certificate/12Vy_RCUKA' },
+  { title:'Networking Basics', issuer:'Cisco Networking Academy', date:'Aug 2026', img:'images/cisco_net.webp', verify:'' },
+  { title:'Networking Basics — Verified Student Credential', issuer:'Cisco Networking Academy', date:'Aug 2026', img:'images/cisco_net_cred.webp', verify:'' },
+  { title:'Ethical Hacking Mastery: From Zero To Hacker', issuer:'Udemy', date:'Nov 2025', img:'images/udemy_eh.webp', verify:'https://ude.my/UC-246eb465-bbfc-4780-a6f7-7ca1a66171f9' },
+  { title:'Introduction to Cybersecurity', issuer:'Cisco Networking Academy', date:'Apr 2025', img:'images/cisco_cyber.webp', verify:'' },
+  { title:'Professional Outsourcing Training — Digital Marketing (200 hrs)', issuer:'Learning & Earning Development Project, ICT Division', date:'2020', img:'images/ledp.webp', verify:'' },
+];
+
+/* =====================================================================
+   ICONS + HELPERS
+   ===================================================================== */
+const P = {
+  shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>',
+  target:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/>',
+  term:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9l3 3-3 3M13 15h4"/>',
+  code:'<path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/>',
+  chip:'<rect x="7" y="7" width="10" height="10" rx="1"/><path d="M10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"/>',
+  layout:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11"/>',
+  bolt:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
+  user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>',
+  globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',
+  mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
+  sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+  moon:'<path d="M20 15A8 8 0 019 4a8 8 0 1011 11z"/>'
+};
+const svg = k => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${P[k]||P.code}</svg>`;
+const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $ = s => document.querySelector(s);
+
+/* ---------- Socials (hero) + link cards (contact) ---------- */
+document.querySelectorAll('[data-socials]').forEach(el=>{
+  el.innerHTML = SOCIALS.map(s=>`<a class="soc" href="${esc(s.url)}" target="_blank" rel="noopener">${svg(s.icon)}${esc(s.name)}</a>`).join('');
+});
+$('#linkCards').innerHTML = SOCIALS.map(s=>`<a class="card lk" href="${esc(s.url)}" target="_blank" rel="noopener">${svg(s.icon)}<div><b>${esc(s.name)}</b><span>${esc(s.handle)}</span></div></a>`).join('');
+$('#emailTxt').textContent = EMAIL;
+
+/* ---------- Skills: circuit board filter + IC-chip cards ---------- */
+$('#skillGrid').innerHTML = SKILLS.map((s,i)=>{const [lv,lt]=s.focus?LEVEL.cyber:LEVEL[s.cat];return `<div class="card skill${s.focus?' focus':''}" data-cat="${s.cat}">
+  <span class="pins"></span>
+  <div class="hd"><span>U${String(i+1).padStart(2,'0')} · ${PART[s.cat]}</span><span class="led ${lv}">${lt}</span></div>
+  <div class="ttl"><div class="ico">${svg(s.i)}</div><h3>${esc(s.n)}</h3></div>
+  <p>${esc(s.d)}</p>
+  ${s.proof?`<div class="proof">proof → <b>${esc(s.proof)}</b></div>`:''}</div>`}).join('');
+const count=k=>SKILLS.filter(s=>s.cat===k).length;
+$('#nodes').innerHTML=Object.entries(NODES).map(([k,p])=>`<button type="button" class="node" data-f="${k}" aria-pressed="false" style="left:${p.x}%;top:${p.y}%"><i></i>${CATS[k]}<small>×${count(k)}</small></button>`).join('');
+const board=$('#board'), bsvg=$('#boardSvg'); let activeF='all';
+const drawBoard=()=>{const W=board.clientWidth,H=board.clientHeight,cx=W/2,cy=H/2;
+  bsvg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  bsvg.innerHTML=Object.entries(NODES).map(([k,p])=>{const nx=W*p.x/100,ny=H*p.y/100,sx=cx+(nx<cx?-40:40),sy=cy+(ny<cy?-30:30);
+    const d=`M${sx},${sy} L${sx},${(sy+ny)/2} L${nx},${(sy+ny)/2} L${nx},${ny}`;
+    const d2=`M${cx+(nx<cx?-20:20)},${cy+(ny<cy?-64:64)} L${cx+(nx<cx?-20:20)},${ny} L${nx+(nx<cx?60:-60)},${ny}`;
+    const on=activeF==='all'||activeF===k?' class="on"':'';
+    return `<g${on}><path class="trace" d="${d}"/><path class="pulse" d="${d}"/><path class="trace" d="${d2}"/><path class="pulse" d="${d2}" style="animation-delay:-1.2s"/><circle class="via" cx="${(sx+nx)/2}" cy="${(sy+ny)/2}" r="5"/></g>`}).join('');
+};
+const boardRO=new ResizeObserver(drawBoard); boardRO.observe(board);
+const setFilter=f=>{activeF=f;
+  board.querySelectorAll('[data-f]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.f===f));
+  document.querySelectorAll('.skill').forEach(c=>{const show=f==='all'||c.dataset.cat===f;c.classList.toggle('hide',!show);c.classList.remove('pop');if(show&&!reduce){void c.offsetWidth;c.classList.add('pop')}});
+  const n=f==='all'?SKILLS.length:count(f);
+  $('#boardHint').innerHTML=`route → <b>${f==='all'?'all modules':esc(CATS[f])}</b> · ${n} skills`;
+  drawBoard()};
+board.addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(b)setFilter(b.dataset.f===activeF&&b.dataset.f!=='all'?'all':b.dataset.f)});
+setFilter('all');
+
+/* ---------- Projects ---------- */
+$('#projGrid').innerHTML = PROJECTS.map(p=>`<article class="card proj reveal${p.feat?' feat':''}">
+  <div class="top"><span class="type">${esc(p.type)}</span>${p.feat?'<span class="pill">● featured · live code</span>':p.example?'<span class="tag">example</span>':''}</div>
+  <h3>${p.code&&p.code!=='#'?`<a class="ptitle" href="${esc(p.code)}" target="_blank" rel="noopener">${esc(p.t)} ↗</a>`:esc(p.t)}</h3>
+  <dl><div><dt>problem</dt><dd>${esc(p.p)}</dd></div><div><dt>solution</dt><dd>${esc(p.s)}</dd></div></dl>
+  <div class="tags">${p.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div>
+  <div class="links">${p.code?`<a href="${esc(p.code)}" target="_blank" rel="noopener">View code →</a>`:''}${p.demo?`<a href="${esc(p.demo)}" target="_blank" rel="noopener">${p.feat?'Live demo →':'Live / write-up →'}</a>`:''}</div>
+</article>`).join('');
+
+/* ---------- Certificates (placeholder art generated if img is empty) ---------- */
+const placeholder = (c,i) => 'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 707 500"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0c1a24"/><stop offset="1" stop-color="#08261f"/></linearGradient></defs><rect width="707" height="500" fill="url(#g)"/><rect x="24" y="24" width="659" height="452" fill="none" stroke="#22d3ee" stroke-opacity=".5" stroke-width="2" rx="10"/><rect x="38" y="38" width="631" height="424" fill="none" stroke="#34d399" stroke-opacity=".3" rx="6"/><text x="353" y="170" fill="#8fb7c4" font-family="monospace" font-size="20" text-anchor="middle">CERTIFICATE #${i+1}</text><text x="353" y="240" fill="#e6edf3" font-family="sans-serif" font-size="36" font-weight="700" text-anchor="middle">Add your certificate image</text><text x="353" y="290" fill="#8fb7c4" font-family="monospace" font-size="18" text-anchor="middle">CERTIFICATES[${i}].img</text><circle cx="353" cy="380" r="34" fill="none" stroke="#34d399" stroke-width="3"/><path d="M337 380l11 11 21-22" fill="none" stroke="#34d399" stroke-width="4"/></svg>`);
+const CERT_IMGS = CERTIFICATES.map((c,i)=>({src:c.img||placeholder(c,i),cap:`${c.title} — ${c.issuer} · ${c.date}`}));
+$('#certGrid').innerHTML = CERTIFICATES.map((c,i)=>`<article class="card cert reveal">
+  <button type="button" class="thumb" data-i="${i}" aria-label="Open ${esc(c.title)} full screen"><img src="${CERT_IMGS[i].src}" alt="${esc(c.title)} certificate" loading="lazy"></button>
+  <div class="meta"><h3>${esc(c.title)}</h3><span>${esc(c.issuer)} · ${esc(c.date)}</span>${c.verify?`<a class="verify" href="${esc(c.verify)}" target="_blank" rel="noopener">Verify ↗</a>`:''}</div></article>`).join('');
+
+/* ---------- Lightbox (certificates + personal photos) ---------- */
+const lb=$('#lb'), lbImg=$('#lbImg'), lbCap=$('#lbCap'); let set=[], idx=0, lastFocus=null;
+const show=()=>{lbImg.src=set[idx].src;lbImg.alt=set[idx].cap;lbCap.textContent=`${set[idx].cap}  (${idx+1}/${set.length})`};
+const openLB=(s,i)=>{set=s;idx=i;lastFocus=document.activeElement;show();lb.classList.add('open');document.body.style.overflow='hidden';$('#lbX').focus()};
+const closeLB=()=>{lb.classList.remove('open');document.body.style.overflow='';lastFocus&&lastFocus.focus()};
+const step=d=>{idx=(idx+d+set.length)%set.length;show()};
+$('#certGrid').addEventListener('click',e=>{const b=e.target.closest('.thumb');if(b)openLB(CERT_IMGS,+b.dataset.i)});
+const photoFigs=[...document.querySelectorAll('figure[data-lb]')];
+const PHOTOS=photoFigs.map(f=>({src:f.querySelector('img').src,cap:f.dataset.cap}));
+photoFigs.forEach((f,i)=>f.addEventListener('click',()=>openLB(PHOTOS,i)));
+$('#lbX').onclick=closeLB; $('#lbP').onclick=()=>step(-1); $('#lbN').onclick=()=>step(1);
+lb.addEventListener('click',e=>{if(e.target===lb)closeLB()});
+document.addEventListener('keydown',e=>{if(!lb.classList.contains('open'))return;if(e.key==='Escape')closeLB();if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1)});
+
+/* ---------- Offline-mode reel ---------- */
+// Add / remove photos here: k = file name shown in the caption, c = caption, src = image.
+const REEL = [
+  { k:'night_drive', c:'City lights from the overpass', src:'images/night.webp' },
+  { k:'metro', c:'Late-night metro platform', src:'images/metro.webp' },
+  { k:'ride', c:'Out for a ride', src:'images/ride.webp' },
+  { k:'beach_dusk', c:'Evening at the beach', src:'images/shades.webp' },
+  { k:'boi_mela', c:'Ekushe Boi Mela', src:'images/boimela.webp' },
+  { k:'poolside', c:'Poolside break', src:'images/pool1.webp' },
+  { k:'pool_ladder', c:'Back in the water', src:'images/pool2.webp' },
+  { k:'pool_edge', c:'Pool day', src:'images/pool3.webp' },
+  { k:'afternoon', c:'Sunny afternoon', src:'images/afternoon.webp' },
+  { k:'family', c:'With the little ones', src:'images/fam1.webp' },
+  { k:'family_2', c:'Family time', src:'images/fam2.webp' },
+  { k:'family_3', c:'Selfie with the youngest', src:'images/fam3.webp' },
+  { k:'food_stop', c:'Food stop', src:'images/food.webp' },
+];
+const stage=$('#stage'), slidesEl=$('#slides'), thumbsEl=$('#thumbs'), bar=$('#reelBar'), capEl=$('#reelCap'), cntEl=$('#reelCnt'), playBtn=$('#reelPlay');
+slidesEl.innerHTML=REEL.map((p,i)=>`<div class="slide"><img class="bg" src="${p.src}" alt="" aria-hidden="true"${i>1?' loading="lazy"':''}><img class="fg" src="${p.src}" alt="${esc(p.c)}"${i>1?' loading="lazy"':''}></div>`).join('');
+thumbsEl.innerHTML=REEL.map((p,i)=>`<button type="button" data-i="${i}" aria-label="Show photo ${i+1}: ${esc(p.c)}"><img src="${p.src}" alt="" loading="lazy"></button>`).join('');
+const slides=[...slidesEl.children], thumbs=[...thumbsEl.children];
+const REEL_SET=REEL.map(p=>({src:p.src,cap:p.c}));
+const DUR=4800; let ri=-1, playing=!reduce, hover=false, visible=false, t0=0, typer=null;
+const pad=n=>String(n).padStart(2,'0');
+const typeCap=(p)=>{clearInterval(typer);const full=`> decrypt ~/memories/${p.k}.jpg`;let n=0;
+  if(reduce){capEl.innerHTML=`${esc(full)} <b>✓</b> ${esc(p.c)}`;return}
+  typer=setInterval(()=>{n+=2;capEl.textContent=full.slice(0,n);if(n>=full.length){clearInterval(typer);capEl.innerHTML=`${esc(full)} <b>✓</b> ${esc(p.c)}`}},22)};
+const go=(i)=>{i=(i+REEL.length)%REEL.length;if(i===ri)return;
+  slides.forEach((s,j)=>{s.classList.toggle('prev',j===ri);s.classList.toggle('on',j===i)});
+  stage.classList.remove('scanning');void stage.offsetWidth;if(!reduce)stage.classList.add('scanning');
+  ri=i;thumbs.forEach((b,j)=>b.setAttribute('aria-current',j===i));
+  const b=thumbs[i];thumbsEl.scrollTo({left:b.offsetLeft-thumbsEl.clientWidth/2+b.clientWidth/2,behavior:reduce?'auto':'smooth'});
+  cntEl.textContent=`${pad(i+1)} / ${pad(REEL.length)}`;typeCap(REEL[i]);t0=performance.now();bar.style.width='0%'};
+const setPlay=v=>{playing=v;playBtn.textContent=v?'❚❚':'▶';playBtn.setAttribute('aria-label',v?'Pause slideshow':'Play slideshow');t0=performance.now()};
+let held=0;
+const loop=(now)=>{if(playing&&!hover&&visible){const p=Math.min(1,(now-t0)/DUR);bar.style.width=p*100+'%';if(p>=1)go(ri+1)}else{t0=now-(parseFloat(bar.style.width)||0)/100*DUR}requestAnimationFrame(loop)};
+go(0);setPlay(!reduce);requestAnimationFrame(loop);
+$('#reelPrev').addEventListener('click',e=>{e.stopPropagation();go(ri-1)});
+$('#reelNext').addEventListener('click',e=>{e.stopPropagation();go(ri+1)});
+playBtn.addEventListener('click',e=>{e.stopPropagation();setPlay(!playing)});
+thumbsEl.addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i)});
+stage.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')hover=true});
+stage.addEventListener('pointerleave',()=>hover=false);
+stage.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();go(ri-1)}if(e.key==='ArrowRight'){e.preventDefault();go(ri+1)}if(e.key===' '){e.preventDefault();setPlay(!playing)}});
+let sx=null,moved=false;
+stage.addEventListener('pointerdown',e=>{sx=e.clientX;moved=false});
+stage.addEventListener('pointerup',e=>{if(sx===null)return;const dx=e.clientX-sx;sx=null;if(Math.abs(dx)>40){moved=true;go(ri+(dx<0?1:-1))}});
+stage.addEventListener('click',e=>{if(moved||e.target.closest('button'))return;openLB(REEL_SET,ri)});
+const reelIO=new IntersectionObserver(([en])=>{visible=en.isIntersecting},{threshold:.35});reelIO.observe(stage);
+
+/* ---------- Email copy ---------- */
+$('#copyBtn').addEventListener('click',async e=>{
+  const b=e.currentTarget;
+  try{await navigator.clipboard.writeText(EMAIL);b.textContent='Copied ✓'}
+  catch(err){const r=document.createRange();r.selectNodeContents($('#emailTxt'));const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected — press Ctrl+C'}
+  setTimeout(()=>b.textContent='Copy',2200);
+});
+
+/* ---------- Contact form: no backend, so it prepares an email draft.
+   To receive messages directly, point the form at a service like Formspree. ---------- */
+$('#form').addEventListener('submit',e=>{
+  e.preventDefault();
+  const n=$('#fName').value.trim(), m=$('#fEmail').value.trim(), t=$('#fMsg').value.trim(), msg=$('#formMsg');
+  if(!n||!/^\S+@\S+\.\S+$/.test(m)||!t){msg.style.color='#f87171';msg.textContent='Please fill in your name, a valid email and a message.';return}
+  const href=`mailto:${EMAIL}?subject=${encodeURIComponent('Portfolio contact from '+n)}&body=${encodeURIComponent(t+'\n\n— '+n+' ('+m+')')}`;
+  msg.style.color='';msg.innerHTML='';msg.append('Draft ready. ');
+  const a=document.createElement('a');a.href=href;a.textContent='Open it in your email app';msg.append(a,` or write to ${EMAIL}.`);
+});
+
+/* ---------- Theme toggle ---------- */
+const root=document.documentElement, tb=$('#themeBtn');
+const isLight=()=>root.dataset.theme==='light';
+const paintBtn=()=>{tb.innerHTML=svg(isLight()?'moon':'sun')};
+paintBtn();
+tb.addEventListener('click',()=>{root.dataset.theme=isLight()?'dark':'light';try{localStorage.setItem('theme',root.dataset.theme)}catch(e){}paintBtn()});
+
+/* ---------- Mobile menu ---------- */
+const menu=$('#menu'), burger=$('#burger');
+burger.addEventListener('click',()=>{const o=menu.classList.toggle('open');burger.setAttribute('aria-expanded',o)});
+menu.addEventListener('click',e=>{if(e.target.tagName==='A'){menu.classList.remove('open');burger.setAttribute('aria-expanded',false)}});
+
+/* ---------- Hero terminal: types a command, then "decrypts" the answer ----------
+   Edit WHOAMI to change what the terminal shows: [command, output]. */
+const WHOAMI=[
+  ['whoami','EEE Undergraduate @ Sonargaon University'],
+  ['cat focus.txt','Cybersecurity Practitioner'],
+  ['sudo ./hack --ethical','Ethical Hacker in training'],
+  ['nmap -sV curiosity','Network Security Explorer'],
+  ['ping tryhackme.com','CTF Player · codebreaker20'],
+  ['tail -f /var/log/auth.log','Log Hunter & Linux Analyst'],
+  ['python3 automate.py','Python Scripter'],
+  ['gcc circuit.c -o calc','C Programmer'],
+  ['ls ~/journey','Circuits → Code → Security'],
+  ['npm run build','Web Builder · HTML · CSS · JS'],
+  ['uptime','Always learning — uptime ∞'],
+];
+const tcmd=$('#tcmd'), tout=$('#tout');
+if(reduce){tcmd.textContent=WHOAMI[0][0];tout.textContent=WHOAMI[0][1]}
+else{
+  const GLY='!<>-_\\/[]{}=+*^?#01%$&';
+  const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+  const typeCmd=async t=>{for(let i=1;i<=t.length;i++){tcmd.textContent=t.slice(0,i);await sleep(55+Math.random()*60)}};
+  const decrypt=t=>new Promise(res=>{let f=0;const total=24;const id=setInterval(()=>{f++;const k=Math.floor(t.length*f/total);
+    tout.textContent=t.slice(0,k)+[...t.slice(k)].map(ch=>ch===' '?' ':GLY[Math.random()*GLY.length|0]).join('');
+    if(f>=total){clearInterval(id);tout.textContent=t;res()}},32)});
+  (async()=>{let i=0;while(true){const [c,o]=WHOAMI[i];tcmd.textContent='';tout.textContent='';
+    await sleep(350);await typeCmd(c);await sleep(260);await decrypt(o);await sleep(2300);i=(i+1)%WHOAMI.length}})();
+}
+
+/* ---------- Scroll reveal + active nav ---------- */
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}}),{threshold:.12});
+const watchReveal=()=>document.querySelectorAll('.reveal:not(.in)').forEach(el=>io.observe(el));
+watchReveal();
+const navIO=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting)document.querySelectorAll('.menu a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+en.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
+document.querySelectorAll('section[id]').forEach(s=>navIO.observe(s));
+
+/* ---------- Card spotlight + custom cursor ---------- */
+const cur=$('#cur');
+document.addEventListener('pointermove',e=>{
+  cur.classList.add('on');cur.style.transform=`translate(${e.clientX}px,${e.clientY}px)`;
+  const c=e.target.closest&&e.target.closest('.card,.intro');
+  if(c){const r=c.getBoundingClientRect();c.style.setProperty('--mx',e.clientX-r.left+'px');c.style.setProperty('--my',e.clientY-r.top+'px')}
+  cur.classList.toggle('big',!!(e.target.closest&&e.target.closest('a,button,figure')));
+});
+
+/* ---------- Boot screen (once per visit), ID scan status, 3D tilt ---------- */
+const bootEl=$('#boot');
+let booted=false;try{booted=sessionStorage.getItem('booted')==='1'}catch(e){}
+if(reduce||booted){bootEl.remove()}
+else{
+  try{sessionStorage.setItem('booted','1')}catch(e){}
+  const L=['> initializing secure session…','> loading modules: <b>eee</b> · <b>cybersec</b> · <b>code</b> ✓','> handshake with visitor… <b>ok</b>','> <em>ACCESS GRANTED</em> — welcome to sakib@eee'];
+  const bt=$('#bootTxt'); let li=0, fin=false;
+  const end=()=>{if(fin)return;fin=true;bootEl.classList.add('done');setTimeout(()=>bootEl.remove(),750)};
+  const next=()=>{if(fin)return;bt.innerHTML=L.slice(0,++li).join('\n');if(li<L.length)setTimeout(next,380);else setTimeout(end,650)};
+  requestAnimationFrame(()=>{$('#bootBar').style.width='100%'});setTimeout(next,150);
+  bootEl.addEventListener('click',end);addEventListener('keydown',end,{once:true});
+}
+const idS=$('#idStatus');
+setTimeout(()=>{idS.innerHTML='identity: sakib@eee<b class="ok">✓ verified · secure link online</b>'},reduce?0:(booted?2600:4600));
+const tilt=$('#tilt'), frame=tilt.parentElement;
+if(!reduce&&matchMedia('(pointer:fine)').matches){
+  frame.addEventListener('pointermove',e=>{const r=frame.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;tilt.style.transform=`rotateY(${x*14}deg) rotateX(${-y*14}deg)`});
+  frame.addEventListener('pointerleave',()=>{tilt.style.transform=''});
+}
+
+/* ---------- Live Dhaka clock in the hero panel ---------- */
+const clockEl=$('#clock');
+const tick=()=>{let t;try{t=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Dhaka',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).format(new Date())}catch(e){t=new Date().toTimeString().slice(0,8)}clockEl.innerHTML=`DHK <b>${t}</b> · UTC+6`};
+tick();setInterval(tick,1000);
+
+/* ---------- Hero canvas: interactive circuit-trace grid ---------- */
+const cv=$('#grid'), ctx=cv.getContext('2d'); let W,H,G=34,mouse={x:-999,y:-999},pulses=[],running=true;
+const size=()=>{const d=devicePixelRatio||1;W=cv.clientWidth;H=cv.clientHeight;cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0)};
+const ro=new ResizeObserver(size); ro.observe(cv); size();
+cv.parentElement.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();mouse.x=e.clientX-r.left;mouse.y=e.clientY-r.top});
+cv.parentElement.addEventListener('pointerleave',()=>{mouse.x=mouse.y=-999});
+const col=()=>getComputedStyle(root).getPropertyValue('--cyan').trim();
+const newPulse=()=>{const horiz=Math.random()<.5;return{h:horiz,p:horiz?Math.floor(Math.random()*(H/G))*G:Math.floor(Math.random()*(W/G))*G,t:0,v:2+Math.random()*3}};
+for(let i=0;i<6;i++)pulses.push(newPulse());
+const draw=()=>{
+  const c=col(); ctx.clearRect(0,0,W,H);
+  for(let x=G/2;x<W;x+=G)for(let y=G/2;y<H;y+=G){
+    const d=Math.hypot(x-mouse.x,y-mouse.y), k=Math.max(0,1-d/180);
+    ctx.globalAlpha=.13+k*.8; ctx.fillStyle=c; ctx.beginPath(); ctx.arc(x,y,1.2+k*2,0,7); ctx.fill();
+    if(k>.25){ctx.globalAlpha=k*.5;ctx.strokeStyle=c;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+G,y);ctx.moveTo(x,y);ctx.lineTo(x,y+G);ctx.stroke()}
+  }
+  pulses.forEach((p,i)=>{p.t+=p.v;const len=60,lim=p.h?W:H;
+    const g=p.h?ctx.createLinearGradient(p.t-len,0,p.t,0):ctx.createLinearGradient(0,p.t-len,0,p.t);
+    g.addColorStop(0,'transparent');g.addColorStop(1,c);ctx.globalAlpha=.7;ctx.strokeStyle=g;ctx.lineWidth=1.5;ctx.beginPath();
+    const o=p.p+G/2; if(p.h){ctx.moveTo(p.t-len,o);ctx.lineTo(p.t,o)}else{ctx.moveTo(o,p.t-len);ctx.lineTo(o,p.t)} ctx.stroke();
+    if(p.t-len>lim)pulses[i]=newPulse()});
+  // EEE touch: oscilloscope signal across the bottom, amplitude grows near the cursor
+  const tt=performance.now()/1000, base=H*.84, em=getComputedStyle(root).getPropertyValue('--emerald').trim();
+  [[c,1,0],[em,.6,1.7]].forEach(([sc,al,ph])=>{ctx.globalAlpha=.85*al;ctx.strokeStyle=sc;ctx.lineWidth=2;ctx.shadowColor=sc;ctx.shadowBlur=10;ctx.beginPath();
+    for(let x=0;x<=W;x+=4){const near=mouse.x>-900?Math.max(0,1-Math.abs(x-mouse.x)/260):0;const A=10+near*34;
+      const y=base+Math.sin(x*.018+tt*2.2+ph)*A*Math.sin(x/W*Math.PI)+Math.sin(x*.05-tt*3)*3; x?ctx.lineTo(x,y):ctx.moveTo(x,y)}
+    ctx.stroke()});
+  ctx.shadowBlur=0;
+  ctx.globalAlpha=1;
+  if(running&&!reduce)requestAnimationFrame(draw);
+};
+const heroIO=new IntersectionObserver(([en])=>{const was=running;running=en.isIntersecting;if(running&&!was&&!reduce)requestAnimationFrame(draw)});
+heroIO.observe(cv);
+draw();
+
+$('#yr').textContent=new Date().getFullYear();
+}
+</script>
+</body>
+</html>
