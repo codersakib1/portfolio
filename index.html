@@ -560,6 +560,44 @@ body{background:var(--bg)}
 .al-wave path{fill:none;stroke:#fbbf24;stroke-width:1.4;stroke-dasharray:6 4;opacity:.75;animation:dash 1.2s linear infinite;vector-effect:non-scaling-stroke}
 .intro h1{margin-bottom:14px}
 
+
+/* ========== 17. UX EXTRAS: command palette, scroll progress, back-to-top ring, status-bar footer, decrypting headings ========== */
+.kbtn{width:auto;gap:8px;padding:0 12px;display:flex;align-items:center}
+.kbtn kbd,.statusbar kbd,.ck-in kbd{font:600 11px "JetBrains Mono",monospace;padding:2px 6px;border-radius:6px;border:1px solid var(--line);background:var(--bg2);color:var(--muted)}
+@media(max-width:1220px){.kbtn kbd{display:none}.kbtn{padding:0;width:44px;justify-content:center}}
+@media(max-width:1120px) and (min-width:901px){.menu a{padding:8px 8px}.menu a em{display:none}.lt small{display:none}}
+.sprog{position:absolute;left:0;right:0;bottom:-1px;height:2px;pointer-events:none}
+.sprog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--emerald));box-shadow:0 0 10px var(--cyan)}
+.totop{position:fixed;right:18px;bottom:18px;z-index:60;width:52px;height:52px;border-radius:50%;border:0;padding:0;cursor:pointer;background:color-mix(in srgb,var(--bg) 80%,transparent);backdrop-filter:blur(8px);color:var(--ink);display:grid;place-items:center;opacity:0;transform:translateY(16px) scale(.9);pointer-events:none;transition:opacity .3s,transform .3s;box-shadow:var(--shadow)}
+.totop.show{opacity:1;transform:none;pointer-events:auto}
+.totop svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.totop circle{fill:none;stroke-width:3}.totop .trk0{stroke:var(--line)}
+.totop .trk1{stroke:url(#none);stroke:var(--emerald);stroke-linecap:round;stroke-dasharray:132;stroke-dashoffset:132;filter:drop-shadow(0 0 4px var(--emerald))}
+.totop span{font:700 18px "JetBrains Mono",monospace;transition:transform .3s}.totop:hover span{transform:translateY(-3px)}
+.statusbar{position:relative;border-top:1px solid var(--line);background:color-mix(in srgb,var(--bg2) 85%,transparent);padding:12px 0;font:500 12.5px "JetBrains Mono",monospace;color:var(--muted)}
+.statusbar .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px}
+.statusbar .led{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--emerald);box-shadow:0 0 8px var(--emerald);margin-right:8px;animation:blink 2s infinite}
+.statusbar .sb-m{background:none;border:0;color:inherit;font:inherit;cursor:pointer;padding:6px 0}
+.statusbar .sb-m:hover{color:var(--cyan)}
+.statusbar b{color:#fbbf24;font-weight:600}
+.cmdk{position:fixed;inset:0;z-index:130;display:grid;place-items:start center;padding:12vh 14px 14px;background:rgba(3,6,10,.62);backdrop-filter:blur(6px)}
+.cmdk[hidden]{display:none}
+.ck-box{width:min(640px,100%);border-radius:18px;border:1px solid color-mix(in srgb,var(--cyan) 40%,var(--line));background:var(--bg);box-shadow:0 30px 80px -20px rgba(0,0,0,.8),0 0 0 1px var(--glow),0 0 60px -20px var(--cyan);overflow:hidden;animation:ckIn .25s cubic-bezier(.2,.8,.2,1)}
+@keyframes ckIn{from{transform:translateY(-10px) scale(.98);opacity:0}}
+.ck-in{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line);font:500 15px "JetBrains Mono",monospace}
+.ck-in .pr{color:var(--emerald);white-space:nowrap}
+.ck-in input{flex:1;border:0;background:none;padding:6px 0;font:500 16px "JetBrains Mono",monospace;color:var(--ink);box-shadow:none}
+.ck-in input:focus{box-shadow:none;outline:none}
+#ckl{list-style:none;margin:0;padding:8px;max-height:min(52vh,420px);overflow-y:auto}
+#ckl .grp{font:600 11px "JetBrains Mono",monospace;color:var(--muted);padding:10px 10px 4px}
+#ckl .it{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:10px;cursor:pointer;color:var(--ink);text-decoration:none;font-size:14.5px}
+#ckl .it svg{width:18px;height:18px;flex:none;color:var(--cyan)}
+#ckl .it small{margin-left:auto;font:500 11.5px "JetBrains Mono",monospace;color:var(--muted);white-space:nowrap}
+#ckl .it[aria-selected=true]{background:color-mix(in srgb,var(--cyan) 14%,transparent);box-shadow:inset 2px 0 0 var(--cyan)}
+#ckl .none{padding:22px 12px;text-align:center;font:500 13px "JetBrains Mono",monospace;color:var(--muted)}
+.ck-foot{display:flex;gap:16px;padding:10px 16px;border-top:1px solid var(--line);font:500 11.5px "JetBrains Mono",monospace;color:var(--muted)}
+@media(max-width:600px){.ck-in .pr{display:none}.statusbar .sb-m{display:none}.totop{right:12px;bottom:12px;width:46px;height:46px}}
+
 /* ========== 13. LIGHTBOX ========== */
 .lb{position:fixed;inset:0;z-index:120;display:none;place-items:center;background:rgba(3,6,10,.92);backdrop-filter:blur(6px);padding:60px 16px}
 .lb.open{display:grid}
@@ -603,9 +641,11 @@ body{background:var(--bg)}
       <li><a href="#vault"><em>06</em>Vault</a></li>
       <li><a href="#contact"><em>07</em>Contact</a></li>
     </ul>
+    <button class="icon-btn kbtn" id="ckBtn" type="button" aria-label="Open command palette (Ctrl+K)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><kbd>Ctrl K</kbd></button>
     <button class="icon-btn" id="themeBtn" aria-label="Toggle dark / light theme"></button>
     <button class="icon-btn" id="burger" aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   </div>
+  <div class="sprog" aria-hidden="true"><i id="sprog"></i></div>
 </header>
 
 <main id="top">
@@ -870,7 +910,19 @@ Scroll down to read all 3 pages. Click any page to open it full screen and zoom.
 </main>
 
 <div class="spine" id="spine" aria-hidden="true"></div>
-<footer><div class="wrap"><span>© <span id="yr"></span> Md Sheybul Alif Sakib</span><span class="mono">built with HTML · CSS · JS</span></div></footer>
+<footer class="statusbar"><div class="wrap">
+  <span class="sb-l"><i class="led"></i>online · <span id="sbClock">--:--</span> DHK · UTC+6</span>
+  <button type="button" class="sb-m" id="sbCmd">press <kbd>Ctrl</kbd>+<kbd>K</kbd> or <kbd>/</kbd> to open the command palette</button>
+  <span class="sb-r">© <span id="yr"></span> Md Sheybul Alif Sakib · <b>Pirate of the Volts ⚡</b></span>
+</div></footer>
+<button type="button" class="totop" id="totop" aria-label="Back to top"><svg viewBox="0 0 48 48" aria-hidden="true"><circle class="trk0" cx="24" cy="24" r="21"/><circle class="trk1" id="totopRing" cx="24" cy="24" r="21"/></svg><span>↑</span></button>
+<div class="cmdk" id="cmdk" hidden role="dialog" aria-modal="true" aria-label="Command palette">
+  <div class="ck-box">
+    <div class="ck-in"><span class="pr">sakib@eee:~$</span><input id="ckq" type="text" placeholder="type a command or search…" autocomplete="off" spellcheck="false" aria-controls="ckl"><kbd>esc</kbd></div>
+    <ul id="ckl" role="listbox" aria-label="Results"></ul>
+    <div class="ck-foot"><span>↑ ↓ move</span><span>↵ run</span><span>esc close</span></div>
+  </div>
+</div>
 
 <!-- ================= LIGHTBOX ================= -->
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Image preview">
@@ -1455,6 +1507,69 @@ draw();
     const sonarIO=new IntersectionObserver(([en])=>{vis=en.isIntersecting});sonarIO.observe(cv);
     setInterval(()=>{if(vis&&!document.hidden){const em=$('#copyBtn').getBoundingClientRect(),b=cv.getBoundingClientRect();spawn(em.left-b.left+em.width/2,em.top-b.top+em.height/2,true)}},2600);
   }
+}
+
+/* ---------- Command palette (Ctrl+K or "/"): jump anywhere, open notes and certificates, run actions ---------- */
+{
+  const ck=$('#cmdk'), q=$('#ckq'), list=$('#ckl'); let items=[], sel=0, lastF=null;
+  const I={go:'term',note:'layout',cert:'shield',act:'bolt',link:'globe'};
+  const go=id=>()=>document.getElementById(id)?.scrollIntoView({behavior:reduce?'auto':'smooth'});
+  const CMDS=[
+    ...[['about','About me'],['skills','Skills & tech stack'],['projects','Projects & lab work'],['certificates','Certifications'],['education','Education journey'],['vault','Knowledge Vault'],['offline','Away from the keyboard'],['contact','Contact']]
+      .map(([id,t])=>({g:'Navigate',t,k:`cd ~/${id}`,i:I.go,run:go(id)})),
+    {g:'Knowledge Vault',t:'Open Cyber Security track',k:'phases 1–10',i:'shield',run:()=>{go('vault')();openTrack('cyber')}},
+    {g:'Knowledge Vault',t:'Open EEE track',k:`${pcount('eee')} notes`,i:'bolt',run:()=>{go('vault')();openTrack('eee')}},
+    ...NOTES.map(n=>({g:'Notes',t:n.title,k:n.pages?`${n.pages} pages`:PH[n.cat].label,i:I.note,run:()=>openNote(n.id)})),
+    ...CERTIFICATES.map((c,i)=>({g:'Certificates',t:c.title,k:c.issuer,i:I.cert,run:()=>openLB(CERT_IMGS,i)})),
+    ...PROJECTS.filter(p=>p.code&&p.code!=='#').map(p=>({g:'Projects',t:p.t+' — code',k:'github ↗',i:'code',href:p.code})),
+    ...SOCIALS.filter(x=>x.url&&x.url!=='#').map(x=>({g:'Links',t:x.name,k:x.handle,i:x.icon,href:x.url})),
+    {g:'Actions',t:'Copy my email',k:EMAIL,i:'mail',run:()=>$('#copyBtn').click()},
+    {g:'Actions',t:'Toggle dark / light theme',k:'theme',i:'sun',run:()=>$('#themeBtn').click()},
+    {g:'Actions',t:'Back to top',k:'cd ~',i:'term',run:()=>scrollTo({top:0,behavior:reduce?'auto':'smooth'})},
+  ];
+  const render=()=>{const t=q.value.trim().toLowerCase().replace(/^cd\s+~?\/?/,'');
+    items=CMDS.filter(c=>!t||t.split(/\s+/).every(w=>(c.t+' '+c.k+' '+c.g).toLowerCase().includes(w)));
+    sel=Math.min(sel,Math.max(0,items.length-1));
+    let g='',h='';items.forEach((c,i)=>{if(c.g!==g){g=c.g;h+=`<li class="grp" role="presentation">${esc(g)}</li>`}
+      const inner=`${svg(c.i)}<span>${esc(c.t)}</span><small>${esc(c.k)}</small>`;
+      h+=c.href?`<li role="option" aria-selected="${i===sel}"><a class="it" data-i="${i}" href="${esc(c.href)}" target="_blank" rel="noopener" aria-selected="${i===sel}">${inner}</a></li>`
+               :`<li class="it" role="option" data-i="${i}" aria-selected="${i===sel}">${inner}</li>`});
+    list.innerHTML=h||`<li class="none">command not found: ${esc(q.value)} — try "notes", "cert" or "contact"</li>`};
+  const mark=()=>list.querySelectorAll('[data-i]').forEach(el=>{const on=+el.dataset.i===sel;el.setAttribute('aria-selected',on);if(on)el.scrollIntoView({block:'nearest'})});
+  const open=()=>{lastF=document.activeElement;ck.hidden=false;q.value='';sel=0;render();q.focus();document.body.style.overflow='hidden'};
+  const close=()=>{if(ck.hidden)return;ck.hidden=true;document.body.style.overflow='';lastF&&lastF.focus()};
+  const exec=i=>{const c=items[i];if(!c)return;if(c.href){list.querySelector(`a[data-i="${i}"]`)?.click();close();return}close();setTimeout(c.run,30)};
+  $('#ckBtn').addEventListener('click',open);$('#sbCmd').addEventListener('click',open);
+  q.addEventListener('input',()=>{sel=0;render()});
+  q.addEventListener('keydown',e=>{if(e.key==='ArrowDown'){e.preventDefault();sel=Math.min(sel+1,items.length-1);mark()}
+    else if(e.key==='ArrowUp'){e.preventDefault();sel=Math.max(sel-1,0);mark()}
+    else if(e.key==='Enter'){e.preventDefault();exec(sel)}});
+  list.addEventListener('click',e=>{const el=e.target.closest('[data-i]');if(!el)return;if(el.tagName==='A'){close();return}exec(+el.dataset.i)});
+  list.addEventListener('pointermove',e=>{const el=e.target.closest('[data-i]');if(el&&+el.dataset.i!==sel){sel=+el.dataset.i;mark()}});
+  ck.addEventListener('click',e=>{if(e.target===ck)close()});
+  document.addEventListener('keydown',e=>{
+    if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();ck.hidden?open():close();return}
+    if(e.key==='Escape'&&!ck.hidden){close();return}
+    const typing=/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName||'');
+    if(e.key==='/'&&!typing&&ck.hidden&&!reader.classList.contains('open')&&!lb.classList.contains('open')){e.preventDefault();open()}});
+}
+
+/* ---------- Scroll progress line, back-to-top progress ring, status-bar clock ---------- */
+{
+  const bar=$('#sprog'), btn=$('#totop'), ring=$('#totopRing');
+  const upd=()=>{const m=document.documentElement.scrollHeight-innerHeight,p=m>0?scrollY/m:0;bar.style.width=p*100+'%';ring.style.strokeDashoffset=132*(1-p);btn.classList.toggle('show',scrollY>600)};
+  addEventListener('scroll',upd,{passive:true});upd();
+  btn.addEventListener('click',()=>scrollTo({top:0,behavior:reduce?'auto':'smooth'}));
+  const sc=$('#sbClock');const tk=()=>{try{sc.textContent=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Dhaka',hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date())}catch(e){}};tk();setInterval(tk,15000);
+}
+
+/* ---------- Section headings "decrypt" the first time they scroll into view ---------- */
+if(!reduce){
+  const GL='!<>-_\\/[]{}=+*^?#01';
+  const hIO=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;hIO.unobserve(en.target);const h=en.target,t=h.textContent,C=[...t];let f=0;const n=18;
+    h.style.minHeight=h.offsetHeight+'px';
+    const id=setInterval(()=>{f++;const k=Math.floor(C.length*f/n);h.textContent=C.slice(0,k).join('')+C.slice(k).map(c=>c===' '?' ':GL[Math.random()*GL.length|0]).join('');if(f>=n){clearInterval(id);h.textContent=t;h.style.minHeight=''}},35)}),{threshold:.6});
+  document.querySelectorAll('.sec-head h2').forEach(h=>hIO.observe(h));
 }
 
 $('#yr').textContent=new Date().getFullYear();
