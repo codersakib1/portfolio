@@ -598,6 +598,33 @@ body{background:var(--bg)}
 .ck-foot{display:flex;gap:16px;padding:10px 16px;border-top:1px solid var(--line);font:500 11.5px "JetBrains Mono",monospace;color:var(--muted)}
 @media(max-width:600px){.ck-in .pr{display:none}.statusbar .sb-m{display:none}.totop{right:12px;bottom:12px;width:46px;height:46px}}
 
+
+/* ========== 18. TRYHACKME 2026 RECAP CARD ========== */
+.thm{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:clamp(20px,3vw,36px);padding:clamp(18px,2.4vw,28px);margin-bottom:22px;border-color:color-mix(in srgb,#c7f464 40%,var(--line));background:linear-gradient(135deg,color-mix(in srgb,#c7f464 7%,transparent),transparent 55%),var(--panel)}
+.thm-img{position:relative;display:block;padding:0;border:0;border-radius:18px;overflow:hidden;cursor:zoom-in;background:#dcdce0;box-shadow:var(--shadow);transform:rotate(-2deg);transition:transform .4s}
+.thm-img:hover{transform:rotate(0) scale(1.02)}
+.thm-img img{width:100%;height:auto;display:block}
+.thm-img span{position:absolute;left:10px;bottom:10px;font:600 11px "JetBrains Mono",monospace;color:#fff;background:rgba(17,26,77,.8);padding:3px 8px;border-radius:6px}
+.thm-body{display:flex;flex-direction:column;gap:14px;min-width:0}
+.thm-k{display:inline-flex;align-items:center;gap:8px;font:600 12.5px "JetBrains Mono",monospace;color:#c7f464}
+.thm-k i{width:8px;height:8px;border-radius:50%;background:#c7f464;box-shadow:0 0 8px #c7f464;animation:blink 2s infinite}
+:root[data-mode=light] .thm-k{color:#4d7c0f}:root[data-mode=light] .thm-k i{background:#65a30d;box-shadow:none}
+.thm h3{font-size:clamp(24px,3vw,32px)}
+.thm-body>p{margin:0;color:var(--muted);max-width:60ch}
+.thm-body>p b{color:var(--ink)}
+.thm-big{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.thm-big div{padding:14px;border-radius:14px;border:1px solid var(--line);background:color-mix(in srgb,var(--bg) 50%,transparent)}
+.thm-big b{display:block;font:700 clamp(28px,3.4vw,40px)/1 "Space Grotesk",sans-serif;background:linear-gradient(90deg,var(--cyan),var(--emerald));-webkit-background-clip:text;background-clip:text;color:transparent;font-variant-numeric:tabular-nums}
+.thm-big span{font:500 12px "JetBrains Mono",monospace;color:var(--muted)}
+.thm-stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:8px 18px;margin:0}
+.thm-stats div{padding:8px 0;border-bottom:1px dashed var(--line)}
+.thm-stats dt{font:500 12px "JetBrains Mono",monospace;color:var(--muted)}
+.thm-stats dd{margin:2px 0 0;font:600 16px "Space Grotesk",sans-serif;color:var(--ink)}
+.thm-stats small{font:500 11.5px "JetBrains Mono",monospace;color:var(--muted);margin-left:4px}
+.thm .btn{align-self:flex-start}
+@media(max-width:720px){.thm{grid-template-columns:1fr}.thm-img{max-width:260px;margin:0 auto}}
+@media(max-width:420px){.thm-big{grid-template-columns:1fr}}
+
 /* ========== 13. LIGHTBOX ========== */
 .lb{position:fixed;inset:0;z-index:120;display:none;place-items:center;background:rgba(3,6,10,.92);backdrop-filter:blur(6px);padding:60px 16px}
 .lb.open{display:grid}
@@ -766,6 +793,28 @@ body{background:var(--bg)}
       <div><span class="kicker">cat certs/*</span><h2>Certifications &amp; achievements</h2></div>
       <p>Click any certificate to open it full screen. Use ← → to browse.</p>
     </div>
+    <!-- TryHackMe 2026 recap (image: images/thm2026) -->
+    <article class="thm card reveal" id="thm">
+      <button type="button" class="thm-img" id="thmImg" aria-label="Open the TryHackMe 2026 recap full screen"><img src="images/thm2026.webp" alt="TryHackMe 2026 recap card for @codebreaker20" loading="lazy"><span>tap to zoom</span></button>
+      <div class="thm-body">
+        <span class="thm-k"><i></i>TryHackMe · 2026 wrapped · 01 Jan – 31 Dec</span>
+        <h3>A year of hands-on hacking</h3>
+        <p>My 2026 on TryHackMe as <b class="mono">@codebreaker20</b> — learning cybersecurity one room at a time, with most of my training spent on Windows and blue-team work.</p>
+        <div class="thm-big">
+          <div><b data-count="120">120</b><span>rooms completed</span></div>
+          <div><b data-count="40">40</b><span>day longest streak</span></div>
+          <div><b data-count="83">83</b><span>rooms in September</span></div>
+        </div>
+        <dl class="thm-stats">
+          <div><dt>Top system</dt><dd>Windows <small>33 rooms</small></dd></div>
+          <div><dt>Signature move</dt><dd>Incident response</dd></div>
+          <div><dt>Peak month</dt><dd>September <small>83 rooms</small></dd></div>
+          <div><dt>Maturity</dt><dd>In the Wild</dd></div>
+          <div><dt>CVE alter ego</dt><dd>Dirty COW <small>CVE-2016-5195</small></dd></div>
+        </dl>
+        <a class="btn" href="https://tryhackme.com/p/codebreaker20" target="_blank" rel="noopener">View my TryHackMe profile ↗</a>
+      </div>
+    </article>
     <div class="certs" id="certGrid"></div>
   </div>
 </section>
@@ -952,7 +1001,7 @@ const SOCIALS = [
 const SKILLS = [
   { n:'Network Security', cat:'cyber', focus:true, proof:'Cisco Networking Basics · OPSWAT ICIP', d:'Traffic analysis, ports & services, firewalls and secure network design.', i:'shield' },
   { n:'Ethical Hacking', cat:'cyber', focus:true, proof:'Udemy Ethical Hacking Mastery · TryHackMe', d:'Hands-on security practice in legal labs: recon, enumeration, exploitation basics.', i:'target' },
-  { n:'Linux & System Analysis', cat:'cyber', focus:true, proof:'TryHackMe labs', d:'Command line, permissions, processes, logs and system hardening.', i:'term' },
+  { n:'Linux & System Analysis', cat:'cyber', focus:true, proof:'TryHackMe · 120 rooms in 2026', d:'Command line, permissions, processes, logs and system hardening.', i:'term' },
   { n:'Python', cat:'prog', proof:'Udemy Python for Beginners', d:'Automation, scripting and small security tools.', i:'code' },
   { n:'C', cat:'prog', d:'Fundamentals, memory and low-level problem solving.', i:'chip' },
   { n:'JavaScript', cat:'web', d:'Interactive pages and DOM scripting.', i:'code' },
@@ -1282,6 +1331,12 @@ document.addEventListener('keydown',e=>{if(reader.classList.contains('open')&&e.
 const fromHash=()=>{const h=location.hash;if(h.startsWith('#note-'))openNote(h.slice(6),false);else closeNote()};
 addEventListener('hashchange',fromHash);fromHash();
 
+/* ---------- TryHackMe recap: zoom + numbers count up when visible ---------- */
+$('#thmImg').addEventListener('click',()=>openLB([{src:$('#thmImg img').src,cap:'TryHackMe 2026 recap — @codebreaker20'}],0));
+if(!reduce){const cIO=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;cIO.unobserve(en.target);const el=en.target,n=+el.dataset.count,t0=performance.now();
+  const step=t=>{const p=Math.min(1,(t-t0)/1400);el.textContent=Math.round(n*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(step)};el.textContent='0';requestAnimationFrame(step)}),{threshold:.6});
+  document.querySelectorAll('[data-count]').forEach(el=>cIO.observe(el))}
+
 /* ---------- Email copy ---------- */
 $('#copyBtn').addEventListener('click',async e=>{
   const b=e.currentTarget;
@@ -1326,7 +1381,7 @@ const WHOAMI=[
   ['cat goals.txt','🎯 Aspiring Cybersecurity Specialist'],
   ['git log --future','🚀 Future Security Engineer'],
   ['nmap -sV curiosity','📡 Network Security Explorer'],
-  ['ping tryhackme.com','🏴 CTF Player · codebreaker20'],
+  ['ping tryhackme.com','🏴 TryHackMe · codebreaker20 · 120 rooms in 2026'],
   ['tail -f /var/log/auth.log','🔎 Log Hunter & Linux Analyst'],
   ['python3 automate.py','🐍 Python Scripter · C Programmer'],
   ['ls ~/journey','🔌 Circuits → Code → Security'],
@@ -1523,6 +1578,7 @@ draw();
     ...CERTIFICATES.map((c,i)=>({g:'Certificates',t:c.title,k:c.issuer,i:I.cert,run:()=>openLB(CERT_IMGS,i)})),
     ...PROJECTS.filter(p=>p.code&&p.code!=='#').map(p=>({g:'Projects',t:p.t+' — code',k:'github ↗',i:'code',href:p.code})),
     ...SOCIALS.filter(x=>x.url&&x.url!=='#').map(x=>({g:'Links',t:x.name,k:x.handle,i:x.icon,href:x.url})),
+    {g:'Certificates',t:'TryHackMe 2026 recap',k:'120 rooms · 40-day streak',i:'shield',run:()=>{go('certificates')();setTimeout(()=>$('#thmImg').click(),500)}},
     {g:'Actions',t:'Copy my email',k:EMAIL,i:'mail',run:()=>$('#copyBtn').click()},
     {g:'Actions',t:'Toggle dark / light theme',k:'theme',i:'sun',run:()=>$('#themeBtn').click()},
     {g:'Actions',t:'Back to top',k:'cd ~',i:'term',run:()=>scrollTo({top:0,behavior:reduce?'auto':'smooth'})},
