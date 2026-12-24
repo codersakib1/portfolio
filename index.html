@@ -1022,6 +1022,10 @@ const PROJECTS = [
     p:'Ordering medicine online in Bangladesh needs fast search, clear prescription rules and local payment options.',
     s:'A mobile-first online pharmacy prototype: live search by brand or generic name, category filters, OTC / prescription badges, medicine detail view, prescription upload, and a slide-over cart with COD, bKash, Nagad and Rocket checkout.',
     tags:['React','Tailwind CSS','Vite','Lucide'], code:'https://github.com/codersakib1/medicare-express', demo:'https://codersakib1.github.io/medicare-express/' },
+  { t:'Alif Mart', type:'Web app · E-commerce',
+    p:'A gadget shop in Bangladesh needs a fast, bilingual storefront with local delivery and payment options.',
+    s:'A bilingual (English / বাংলা) online store with live search, filters, product quick-view, a slide-out cart with Inside / Outside Dhaka delivery, and checkout by Cash on Delivery, bKash or Nagad that issues an order ID.',
+    tags:['HTML','CSS','JavaScript','Bilingual'], code:'https://github.com/codersakib1/alif-mart', demo:'http://asoinsights.me/alif-mart/' },
   { t:'Network Recon Lab', type:'Cybersecurity lab · Python',
     p:'Learning how attackers map a network is the first step to defending one.',
     s:'A VirtualBox home-lab guide (host discovery, service and OS detection) plus nmap_report.py, which turns Nmap XML into a Markdown report with defender’s notes for risky services.',
@@ -1115,7 +1119,7 @@ $('#projGrid').innerHTML = PROJECTS.map(p=>`<article class="card proj reveal${p.
   <h3>${p.code&&p.code!=='#'?`<a class="ptitle" href="${esc(p.code)}" target="_blank" rel="noopener">${esc(p.t)} ↗</a>`:esc(p.t)}</h3>
   <dl><div><dt>problem</dt><dd>${esc(p.p)}</dd></div><div><dt>solution</dt><dd>${esc(p.s)}</dd></div></dl>
   <div class="tags">${p.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div>
-  <div class="links">${p.code?`<a href="${esc(p.code)}" target="_blank" rel="noopener">View code →</a>`:''}${p.demo?`<a href="${esc(p.demo)}" target="_blank" rel="noopener">${p.feat?'Live demo →':'Live / write-up →'}</a>`:''}</div>
+  <div class="links">${p.code?`<a href="${esc(p.code)}" target="_blank" rel="noopener">View code →</a>`:''}${p.demo?`<a href="${esc(p.demo)}" target="_blank" rel="noopener">${p.feat||/^Web/.test(p.type)?'Live demo →':'Live / write-up →'}</a>`:''}</div>
 </article>`).join('');
 
 /* ---------- Certificates (placeholder art generated if img is empty) ---------- */
